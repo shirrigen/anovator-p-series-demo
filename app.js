@@ -9,11 +9,17 @@ const routeReview=window.ANOVATOR_ROUTE_REVIEW===true,h10Footer=!!window.ANOVATO
 const navigation=params?.get('navigation');
 const directNavigation=routeReview&&h10Footer&&(pagesRelease?navigation!=='mo':navigation==='direct');
 if(directNavigation)document.documentElement?.classList.add('direct-navigation');
+const navigationVersions=[['direct','层级压缩版'],['mo','MO 人体导航'],['deck','平涂卡片'],['deck-glass','烟晶玻璃']];
+const homeLayout=params?.get('home-layout');
+const deckLayouts=['deck','deck-glass'];
+const homeDeck=directNavigation&&deckLayouts.includes(homeLayout)?window.ANOVATOR_HOME_DECK:null;
+const currentNavigationVersion=homeDeck?homeLayout:directNavigation?'direct':'mo';
+const deckStorageSuffix=homeDeck?'-'+homeLayout:'';
 const directMotion=directNavigation?window.ANOVATOR_DIRECT_MOTION:null;
 const scenarioSession=['route-review','bp-review','session-progress','layers-review','title-review','recorded-review','examiner-vision',
   'posture-result','shoulder-icon','grip-ready','all-results'].includes(scenario)||directNavigation&&['home-first','home-review'].includes(scenario);
-const K=pagesRelease?(directNavigation?'anovator-pages-demo-v01':'anovator-pages-demo-mo-v01'):
- (scenarioSession?'anovator-g01-v06-'+scenario:'anovator-g01-v05')+(directNavigation?'-direct':'');
+const K=(pagesRelease?(directNavigation?'anovator-pages-demo-v01':'anovator-pages-demo-mo-v01'):
+ (scenarioSession?'anovator-g01-v06-'+scenario:'anovator-g01-v05')+(directNavigation?'-direct':''))+deckStorageSuffix;
 const SF=ANOVATOR_SCREEN_TEST_FLOW,SUI=ANOVATOR_SCREEN_TEST_UI;
 const BODY=window.ANOVATOR_BODY_UI,ENTRY=window.ANOVATOR_ENTRY_UI;
 const POSTURE=window.ANOVATOR_POSTURE_UI;
@@ -185,6 +191,7 @@ function reviewResultBack(){
  return null;
 }
 function resultFooterBack(){
+ if(fromHomeDeckResult())return {action:'return-to-preview',label:'Back'};
  if(directNavigation)return null;
  const contextualBack=reviewResultBack();
  if(contextualBack)return contextualBack;
@@ -500,9 +507,9 @@ function screenResultActions(id){
 const projectArtwork='assets/measurement-home/';
 const cameraMode=params?.get('camera');
 const staticHomeCamera=cameraMode!=='legacy';
-const motionHomeCamera=!directNavigation&&staticHomeCamera&&cameraMode!=='static'&&globalThis.location?.protocol!=='file:';
+const liveCameraAvailable=staticHomeCamera&&cameraMode!=='static'&&globalThis.location?.protocol!=='file:';
 let homeCameraView=null,homeCameraLoad=null,homeCameraFailed=false;
-const homeCameraSlot=id=>motionHomeCamera?`<span class="hub-camera-slot" data-home-camera="${esc(id)}" data-camera-state="loading" aria-hidden="true"></span>`:'';
+const homeCameraSlot=(id,enabled=!directNavigation&&liveCameraAvailable)=>enabled?`<span class="hub-camera-slot" data-home-camera="${esc(id)}" data-camera-state="loading" aria-hidden="true"></span>`:'';
 function syncHomeCamera(){
  const slot=$('[data-home-camera]');
  if(homeCameraView){
@@ -519,6 +526,15 @@ function syncHomeCamera(){
  }).catch(()=>{
    homeCameraFailed=true;
  }).then(syncHomeCamera);
+}
+function selectDeckCamera(device,id){
+ if(state.deckProject!==id){state.deckProject=id;persist();}
+ const camera=device.querySelector('.deck-camera');
+ if(camera.dataset.project===id)return;
+ camera.dataset.project=id;
+ camera.querySelector('img').src=`assets/home-camera-static-v01/${id}.png`;
+ const slot=camera.querySelector('[data-home-camera]');
+ if(slot){slot.dataset.homeCamera=id;syncHomeCamera();}
 }
 const directoryGroups=[
  ['Body & vitals',['body','bp','oxygen','lung']],
@@ -549,6 +565,8 @@ const projectName=id=>projectDisplay[id]?.[0]||t(id).name;
 const projectActionNames={posture:'Posture',shoulder:'Shoulder',scan360:'360° scan',vision:'Acuity'};
 const projectIcon=id=>projectDisplay[id]?projectArtwork+projectDisplay[id][1]+'.svg':'assets/chrome-v04/project-'+id+'.svg';
 const onHome=()=>['home','results'].includes(state.route)&&GN.hasNavigation(state,E);
+const showHomeDeck=()=>homeDeck&&onHome()&&!state.homeProject&&!state.acq;
+const fromHomeDeckResult=()=>homeDeck&&E.viewedFromPreview(state)&&['home','results'].includes(state.previewResultRoute);
 function sessionRecord(id){
  const record=state.results[id];
  return state.user&&record?.participantId===state.user.id?record:null;
@@ -589,6 +607,17 @@ function hubLanding(){
    :`<p class="hub-progress">Recommended · <strong>${done}/${chosen.length}</strong></p>`):'';
  const firstBody=!sessionRecord('body');
  const bodyRequired=E.bodyRequired(state);
+ if(showHomeDeck())return homeDeck.render({
+   selectedId:state.deckProject,
+   cards:active().slice(0,10).map(id=>({
+     id,name:id==='posture'?'Posture':projectName(id),
+     icon:projectIcon(id),fields:displayFields(id).slice(0,2),
+     status:projectState(id)||(id===next?(id==='body'?'First test':'Up next'):'Not measured'),
+     locked:id!=='body'&&!ready&&!canReadResult(id),
+     action:canReadResult(id)?'View result':projectState(id)==='Skipped'?'Make up test':'Prepare',
+     note:id==='body'&&firstBody&&bodyRequired?'Starts your report':''
+   }))
+ },esc);
  const optionalTests=firstBody&&bodyRequired?'<p class="hub-optional">Other tests are optional</p>':'';
  const callouts=homeProjects.filter(id=>E.allowed(state,id)).map(id=>{
    const fields=displayFields(id).slice(0,2);
@@ -795,7 +824,8 @@ function renderDirectory(){
  </section>`;
 }
 function sessionOverview(){
- return (state.homeProject?hubPreview(state.homeProject):hubLanding())+hubActions();
+ const content=state.homeProject?hubPreview(state.homeProject):hubLanding();
+ return showHomeDeck()?content:content+hubActions();
 }
 function renderProduct(){
  productNotes=[];reviewActions='';
@@ -969,6 +999,7 @@ function renderSessionFooter(){
  if(GN.localResultDetail?.(state,E))return '';
  const layer=GN.taskLayer?.(state);
  if(layer==='measure')return '';
+ if(fromHomeDeckResult())return b('Back','return-to-preview',{},'result-return');
  if(directNavigation){
    if(state.route.startsWith('result/')||state.route==='group-result'){
      if(singleBody()||!canEndFromResult())return '';
@@ -1109,16 +1140,19 @@ function sidebar(){return `<nav class="sidebar" aria-label="页面结构">${P.gr
 function shell(){return `<header class="topbar"><div><div class="wordmark">ANOVATOR <small>G01 / v06</small></div><small class="brand-sub">全局功能与流程 · 可评审原型</small></div><div class="top-controls"><label>设备条件<select id="profile-select">${C.profiles.map(p=>`<option value="${p.id}" ${p.id===state.profileId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><label>本次评审视角<select id="role-select">${C.roles.map(p=>`<option value="${p.id}" ${p.id===state.role?'selected':''}>${p.name}</option>`).join('')}</select></label></div></header><nav class="tabs" aria-label="原型查看方式">${[['experience','体验原型'],['map','全局地图'],['spec','页面说明'],['coverage','功能去向'],['issues','待核与评审']].map(([id,label])=>b(label,'tab',{id},tab===id?'active':'')).join('')}</nav><div class="context-strip"><span class="profile-note">${esc(profile().note)}</span><span>${C.visibleTests.length} 类任务 · ${P.pages.length} 个页面定义 · 真实设备验证待做</span></div>`;}
 function renderDevice(){
  if(oxygenPage())return oxygenScreen();
- const hub=onHome(),overview=['home','results'].includes(state.route);
+ const hub=onHome(),overview=['home','results'].includes(state.route),deck=showHomeDeck();
  const capture=directBodyCapture();
  const preparation=GN.taskLayer?.(state)==='prepare';
- const navigation=capture?'':directNavigation?GN.navigation(state,E,b,null,true):
+ const navigation=capture||deck?'':directNavigation?GN.navigation(state,E,b,null,true):
    GN.resultBrowser?.(state,E)||preparation?resultProgress(preparation):GN.navigation(state,E,b,state.homeProject);
  const identity=!hub&&state.user&&!state.privacyLocked?`<div class="screen-identity${overview?' overview-identity':''}">${overview?'':'<span>本次测量</span>'}<span>${esc(state.user.name||state.user.id)}</span></div>`:'';
  const bodyPreparation=directNavigation&&state.route==='prepare/body';
  const notice=state.message?`<div class="message${bodyPreparation?' direct-body-notice':''}" role="status">${esc(state.message)}</div>`:'';
- const deviceClass=capture?' direct-body-capture':usesRecordedResultFooter()?' recorded-footer':'';
- return `<div class="device${deviceClass}">${GN.header(state,b)}<article class="device-main${hub?' hub-main':''}" aria-label="设备画面内容">${identity}${notice}${renderProduct()}</article><div class="device-bottom">${navigation}<div class="device-actions" aria-label="本项操作"></div><footer class="device-footer">${renderSessionFooter()}</footer></div>${projectDirectory?renderDirectory():''}</div>`;
+ const deviceClass=deck?(homeLayout==='deck-glass'?' home-deck-screen home-deck-glass':' home-deck-screen'):capture?' direct-body-capture':usesRecordedResultFooter()?' recorded-footer':'';
+ const backdrop=deck?`<div class="deck-backdrop" aria-hidden="true"><div class="deck-camera" data-project="body">${homeCameraSlot('body',liveCameraAvailable)}<img src="assets/home-camera-static-v01/body.png" alt=""></div></div>`:'';
+ const header=deck?'':GN.header(state,b);
+ const footer=deck?'':`<div class="device-bottom">${navigation}<div class="device-actions" aria-label="本项操作"></div><footer class="device-footer">${renderSessionFooter()}</footer></div>`;
+ return `<div class="device${deviceClass}">${backdrop}${header}<article class="device-main${hub?' hub-main':''}" aria-label="设备画面内容">${identity}${notice}${renderProduct()}</article>${footer}${projectDirectory?renderDirectory():''}</div>`;
 }
 function reviewVersionControl(){
  if(!routeReview||!h10Footer||!params)return '';
@@ -1144,6 +1178,7 @@ function renderExperience(){
 }
 function renderPagesDemo(){
  const fast=state.settings.demoBodySpeed===4;
+ const versions=navigationVersions.map(([id,label])=>`<option value="${id}"${id===currentNavigationVersion?' selected':''}>${label}</option>`).join('');
  return `<div class="workspace"><main class="pages-layout">
  <div class="screen-caption"><span>ANOVATOR P Series · Interactive demo</span></div>
  <button type="button" class="pages-fullscreen-button" data-screen-action="enter">Full screen</button>
@@ -1154,8 +1189,7 @@ function renderPagesDemo(){
  <h2 id="pages-demo-heading">演示控制</h2>
  <div class="pages-demo-options">
  <label>导航版本 <select data-demo-navigation ${state.acq||state.stop?'disabled':''}>
- <option value="direct" ${directNavigation?'selected':''}>层级压缩版</option>
- <option value="mo" ${directNavigation?'':'selected'}>MO 人体版</option>
+ ${versions}
  </select></label>
  <label><input type="checkbox" data-action="demo-body-required" ${E.bodyRequired(state)?'checked':''} ${demoRequirementLocked()?'disabled':''}>体成分必测</label>
  <label>体成分进度 <select data-demo-body-speed><option value="1">原速</option><option value="4" ${fast?'selected':''}>4× 加速</option></select></label>
@@ -1182,7 +1216,7 @@ function persist(){
  }catch{storageWarning='浏览器未允许保存，来自账号资料仅在当前会话可演示。';}
 }
 function enterDirectTask(){
- if(!directNavigation||!onHome()||state.acq)return;
+ if(!directNavigation||!onHome()||state.acq||showHomeDeck())return;
  if(E.allowed(state,state.receiptReturn?.pendingTest)){
    run('return-to-task',{});
    return;
@@ -1235,6 +1269,8 @@ function render(){
  scaleDevice();
  setupReceiptRail();
  GN.mount(state,E);
+ const deckScreen=$('.home-deck-screen');
+ if(deckScreen)homeDeck.mount(deckScreen,id=>selectDeckCamera(deckScreen,id));
  const cameraArt=$('[data-preview-fallback]');
  if(cameraArt)cameraArt.addEventListener('error',()=>{
    cameraArt.closest('.hub-preview').classList.remove('hub-preview--camera');
@@ -1285,12 +1321,13 @@ function run(action,payload){
  const resumedFromRail=directNavigation&&action==='open-direct-project'&&payload.id===state.receiptReturn?.pendingTest&&!canReadResult(payload.id);
  const task=action==='return-to-task'||resumedFromRail?state.receiptReturn:null;
  const returningToPreview=action==='return-to-preview'&&E.viewedFromPreview(state);
+ if(returningToPreview&&fromHomeDeckResult())payload={...payload,direct:true};
  if(directNavigation&&action==='fill-test'&&state.route==='result/'+payload.id&&sessionRecord(payload.id)?.partial){
    action='prepare-planned-test';payload={...payload,direct:true};
  }
  if(action==='preview-project'&&state.route==='result/'+payload.id)lastHomeProject=null;
  E.dispatch(state,action,payload);
- if(returningToPreview&&onHome())restorePreviewFocus='.hub-preview .hub-inline';
+ if(returningToPreview&&onHome())restorePreviewFocus=showHomeDeck()?'.deck-card.is-current .deck-open':'.hub-preview .hub-inline';
  if(origin?.resultBrowser&&state.route===origin.route&&state.readingReturn!==origin)
    restoredReading=origin.resultBrowser;
  if(task?.viewport&&state.route===task.route&&state.receiptReturn!==task)
@@ -1635,10 +1672,12 @@ document.addEventListener('keydown',event=>{
 document.addEventListener('change',event=>{
  const el=event.target;
  if(pagesRelease&&el.hasAttribute('data-demo-navigation')){
-   if(state.acq||state.stop||!['direct','mo'].includes(el.value))return;
+   if(state.acq||state.stop||!navigationVersions.some(([id])=>id===el.value))return;
    persist();
    const url=new URL(location.href);
-   url.searchParams.set('navigation',el.value);
+   url.searchParams.set('navigation',el.value==='mo'?'mo':'direct');
+   url.searchParams.delete('home-layout');
+   if(deckLayouts.includes(el.value))url.searchParams.set('home-layout',el.value);
    location.assign(url.href);
    return;
  }
