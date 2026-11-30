@@ -469,7 +469,6 @@
     '保留当前': 'Keep this session',
     '继续体成分测量': 'Continue body composition',
     '体成分尚未完成': 'Body composition is incomplete',
-    '请先完成人体成分分析，再选择其他项目。': 'Complete body composition before starting another test.',
     '体成分是必测项目，无法关闭。': 'Body composition is required for this session.',
     '体成分是必测项目，无法取消。': 'Body composition is required for this session.',
     '体成分是必测项目。可重新测量，或退出本次测量。': 'Complete body composition or exit the session.',

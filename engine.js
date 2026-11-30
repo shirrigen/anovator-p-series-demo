@@ -171,7 +171,6 @@
   function beginWalk(s,id,mode='walk'){
     s.receiptReturn=null;s.readingReturn=null;s.previewResult=null;
     if(!allowed(s,id)){startTask(s,id,mode);return;}
-    const requested=id;
     const following=s.scopeMode==='selected'?(bodyRequired(s)?[id,'body']:[id]):activeIds(s);
     if(id!=='body'&&!mandatoryReady(s))id='body';
     const chosen=new Set([...s.plan,...following]);
@@ -182,7 +181,6 @@
     s.transition=null;
     s.selectedHistory=null;
     if(canGroup(s,id))prepareGroup(s);else startTask(s,id,mode);
-    if(requested!==id)s.message='请先完成人体成分分析，再选择其他项目。';
   }
   function advanceWalk(s,id){
     if(!s.walk)return;
@@ -283,7 +281,6 @@
     if(s.results[target]?.needsReview)dispatch(s,'retest',{id:target,returnRoute:s.route});
     else if(ready)preparePlannedTest(s,id,true);
     else beginWalk(s,'body');
-    if(target!==id)s.message='请先完成人体成分分析，再选择其他项目。';
   }
   function needsProfile(s,id){const t=test(id);return t?.needsProfile&&(!s.basics.age||!s.basics.sex);}
   function needsBasics(s,id){return test(id)?.needsBasics&&H.required(s,id);}

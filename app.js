@@ -34,6 +34,7 @@ let state=E.fresh(pagesRelease?'all':undefined),tab='experience',inspect='standb
 let projectDirectory=null,receiptScroll=0,homeRailScroll=0,lastHomeProject=null,restoredReading=null;
 let restorePreviewFocus=null;
 try{const saved=JSON.parse(sessionStorage.getItem(K));if(saved&&C.profiles.some(p=>p.id===saved.profileId))state=saved;}catch{}
+if(state.message==='请先完成人体成分分析，再选择其他项目。')state.message='';
 if(pagesRelease){
  try{
    const options=JSON.parse(sessionStorage.getItem(pagesModesKey));
