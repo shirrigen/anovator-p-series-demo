@@ -75,7 +75,7 @@ function oxygenScreen(){
  const navigation=directNavigation?GN.navigation(state,E,b,null,true):
    GN.resultBrowser?.(state,E)?resultProgress():GN.navigation(state,E,b);
  const footerClass=usesRecordedResultFooter()?' recorded-footer':'';
- return '<div class="device oxygen-screen'+(directNavigation?' direct-project-rail':'')+footerClass+'">'+GN.header(state,b)+'<article class="device-main oxygen-main" aria-label="血氧与脉率"><div class="oxygen-mount" data-oxygen-mount>'+(oxygenHost?'':'血氧模块未加载，请刷新页面。')+'</div></article><div class="device-bottom">'+navigation+'</div>'+(projectDirectory?renderDirectory():'')+'</div>';
+ return '<div class="device oxygen-screen'+(directNavigation?' direct-project-rail':'')+footerClass+'">'+renderDeviceHeader()+'<article class="device-main oxygen-main" aria-label="血氧与脉率"><div class="oxygen-mount" data-oxygen-mount>'+(oxygenHost?'':'血氧模块未加载，请刷新页面。')+'</div></article><div class="device-bottom">'+navigation+'</div>'+(projectDirectory?renderDirectory():'')+'</div>';
 }
 const labels={unmeasured:'未测',measuring:'测量中',done:'已完成',partial:'部分完成',skipped:'已跳过',interrupted:'已中断',failed:'需要重测','needs-review':'资料已更新，需重测'};
 const b=(text,action,payload={},cls='',disabled=false)=>`<button class="${cls}" data-action="${esc(action)}" data-payload="${esc(JSON.stringify(payload))}" ${disabled?'disabled':''}>${esc(text)}</button>`;
@@ -215,17 +215,19 @@ function canEndFromResult(){
 function resultEndEmphasized(){
  return canEndFromResult()&&!resultSuccessor()&&!state.results[state.route.split('/')[1]]?.partial;
 }
-function openDirectEnd(source){
- if(!canEndFromResult()||$('.assessment-end-dialog'))return;
+function openDirectEnd(source,fromProjectHeader=false){
+ const allowed=fromProjectHeader?canUseProjectHeader:canEndFromResult;
+ if(!allowed()||$('.assessment-end-dialog'))return;
+ const reportReady=E.canMakeCurrentReport(state);
  const records=Object.keys(state.results).filter(id=>C.isTestVisible(id)&&canReadResult(id));
  const partial=records.filter(id=>state.results[id].partial);
  const missing=E.reportOmissions(state);
  const proceed=()=>{
-   run('end',{});
+   run(reportReady?'end':'confirm-end',{});
    render();
    window.scrollTo(0,0);
  };
- if(!partial.length&&!missing.length){proceed();return;}
+ if(!fromProjectHeader&&!partial.length&&!missing.length){proceed();return;}
 
  const group=(label,names)=>`<section><h3>${label} · ${names.length}</h3><p>${esc(names.join(', '))}</p></section>`;
  const dialog=document.createElement('dialog');
@@ -233,16 +235,16 @@ function openDirectEnd(source){
  dialog.lang='en';
  dialog.setAttribute('aria-labelledby','assessment-end-title');
  dialog.innerHTML=`<form method="dialog">
-   <h2 id="assessment-end-title">End testing?</h2>
-   <p>Your report will include the results recorded so far.</p>
-   <div class="assessment-end-summary">
+   <h2 id="assessment-end-title">${reportReady?'End testing?':'Exit this session?'}</h2>
+   <p>${reportReady?'Your report will include the results recorded so far.':valid()?'Your recorded results will be kept.':'No results have been recorded.'}</p>
+   ${reportReady?`<div class="assessment-end-summary">
      ${group('Recorded',records.filter(id=>!state.results[id].partial).map(projectName))}
      ${partial.length?group('Partly recorded',partial.map(projectName)):''}
      ${missing.length?group('Without results',missing.map(({id,state:status})=>projectName(id)+(status==='skipped'?' (skipped)':''))):''}
-   </div>
+   </div>`:''}
    <div class="assessment-end-actions">
      <button value="continue" autofocus>Continue testing</button>
-     <button value="end">End</button>
+     <button value="end">${reportReady?'End':'Exit'}</button>
    </div>
  </form>`;
  const device=$('.device');
@@ -260,7 +262,7 @@ function openDirectEnd(source){
    lifetime.abort();
    dialog.remove();
    if(dialog.returnValue==='end'&&state.route===returnRoute&&state.revision===revision&&
-      state.user?.id===member&&canEndFromResult())proceed();
+      state.user?.id===member&&allowed())proceed();
    else source?.focus({preventScroll:true});
  },{once:true});
  document.body.append(dialog);
@@ -1138,6 +1140,22 @@ function simulator(){
 }
 function sidebar(){return `<nav class="sidebar" aria-label="页面结构">${P.groups.map(([g,label])=>`<details ${['entry','session','read'].includes(g)?'open':''}><summary>${label}</summary>${P.pages.filter(p=>p.group===g&&!p.id.includes('/')&&!p.reviewOnly).map(p=>b(p.name,'inspect',{id:p.id},'nav-item '+(inspect===p.id?'active':''))).join('')}${g==='test'?C.visibleTests.map(t=>b(t.name,'inspect',{id:'prepare/'+t.id},'nav-item')).join(''):''}</details>`).join('')}<p class="muted compact" style="font-size:11px">侧栏查看页面说明，不改变当前测量。</p></nav>`;}
 function shell(){return `<header class="topbar"><div><div class="wordmark">ANOVATOR <small>G01 / v06</small></div><small class="brand-sub">全局功能与流程 · 可评审原型</small></div><div class="top-controls"><label>设备条件<select id="profile-select">${C.profiles.map(p=>`<option value="${p.id}" ${p.id===state.profileId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></label><label>本次评审视角<select id="role-select">${C.roles.map(p=>`<option value="${p.id}" ${p.id===state.role?'selected':''}>${p.name}</option>`).join('')}</select></label></div></header><nav class="tabs" aria-label="原型查看方式">${[['experience','体验原型'],['map','全局地图'],['spec','页面说明'],['coverage','功能去向'],['issues','待核与评审']].map(([id,label])=>b(label,'tab',{id},tab===id?'active':'')).join('')}</nav><div class="context-strip"><span class="profile-note">${esc(profile().note)}</span><span>${C.visibleTests.length} 类任务 · ${P.pages.length} 个页面定义 · 真实设备验证待做</span></div>`;}
+function hasProjectHeader(){
+ return routeReview&&state.user&&state.consent&&!state.selectedHistory&&!state.privacyLocked&&
+   (GN.currentIds(state).some(Boolean)||state.route==='unavailable'&&!!state.pendingTest);
+}
+function canUseProjectHeader(){
+ return hasProjectHeader()&&!state.acq&&!state.stop&&!state.assessmentClosing;
+}
+function renderDeviceHeader(){
+ if(!hasProjectHeader())return GN.header(state,b);
+ const locked=!canUseProjectHeader();
+ return `<div class="device-top gn-header gn-project-header" data-design-node="1662:86798" aria-label="Session navigation"><div class="gn-header-native">
+   <button type="button" class="gn-service gn-project-home" aria-label="Home" data-action="project-home"${locked||singleBody()?' disabled':''}><img src="assets/chrome-v04/home.svg" alt="" width="16" height="16"></button>
+   <div class="gn-logo"><img src="assets/chrome-v04/header-logo.svg" alt="ANOVATOR" width="104" height="12"></div>
+   <button type="button" class="gn-service gn-project-exit" aria-label="End session" data-action="project-end"${locked?' disabled':''}><img src="assets/chrome-v04/exit.svg" alt="" width="16" height="16"></button>
+ </div></div>`;
+}
 function renderDevice(){
  if(oxygenPage())return oxygenScreen();
  const hub=onHome(),overview=['home','results'].includes(state.route),deck=showHomeDeck();
@@ -1150,7 +1168,7 @@ function renderDevice(){
  const notice=state.message?`<div class="message${bodyPreparation?' direct-body-notice':''}" role="status">${esc(state.message)}</div>`:'';
  const deviceClass=deck?(homeLayout==='deck-glass'?' home-deck-screen home-deck-glass':' home-deck-screen'):capture?' direct-body-capture':usesRecordedResultFooter()?' recorded-footer':'';
  const backdrop=deck?`<div class="deck-backdrop" aria-hidden="true"><div class="deck-camera" data-project="body">${homeCameraSlot('body',liveCameraAvailable)}<img src="assets/home-camera-static-v01/body.png" alt=""></div></div>`:'';
- const header=deck?'':GN.header(state,b);
+ const header=deck?'':renderDeviceHeader();
  const footer=deck?'':`<div class="device-bottom">${navigation}<div class="device-actions" aria-label="本项操作"></div><footer class="device-footer">${renderSessionFooter()}</footer></div>`;
  return `<div class="device${deviceClass}">${backdrop}${header}<article class="device-main${hub?' hub-main':''}" aria-label="设备画面内容">${identity}${notice}${renderProduct()}</article>${footer}${projectDirectory?renderDirectory():''}</div>`;
 }
@@ -1216,7 +1234,8 @@ function persist(){
  }catch{storageWarning='浏览器未允许保存，来自账号资料仅在当前会话可演示。';}
 }
 function enterDirectTask(){
- if(!directNavigation||!onHome()||state.acq||showHomeDeck())return;
+ if(!onHome()){delete state.explicitSessionHome;return;}
+ if(!directNavigation||state.explicitSessionHome||state.acq||showHomeDeck())return;
  if(E.allowed(state,state.receiptReturn?.pendingTest)){
    run('return-to-task',{});
    return;
@@ -1566,6 +1585,18 @@ function act(action,payload={},source){
    return;
  }
  if(action==='end'&&canEndFromResult()){openDirectEnd(source);return;}
+ if(action==='project-home'){
+   if(!canUseProjectHeader()||singleBody())return;
+   state.explicitSessionHome=true;
+   run('home',{direct:directNavigation});
+   render();
+   window.scrollTo(0,0);
+   return;
+ }
+ if(action==='project-end'){
+   openDirectEnd(source,true);
+   return;
+ }
  if(action==='start-measure')MOTION_RUNTIME?.armSound(payload.id||state.pendingTest);
  if(action==='motion-sim'){
    const a=state.acq,q=a?.motion;

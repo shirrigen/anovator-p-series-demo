@@ -30,6 +30,12 @@
 .device .gn-header .gn-offline-label{position:absolute;left:0;top:22.666667px;width:37.333333px;height:9px;color:#bfc2c8;font-family:ANOVATORChrome,MiSans,sans-serif;font-size:6.666667px;line-height:9px;font-weight:400;text-align:center}
 .device .gn-header .gn-logo{left:128px;top:18px;width:104px;height:12px;overflow:visible}
 .device .gn-header .gn-logo img{display:block;width:104px;height:12px;max-width:none}
+.device .gn-project-header .gn-service{width:32px;height:32px;min-height:32px}
+.device .gn-project-header .gn-service>img{left:8px;top:8px;width:16px;height:16px}
+.device .gn-project-header .gn-project-home{left:16px}
+.device .gn-project-header .gn-project-exit{right:16px}
+.device .gn-project-header .gn-service:disabled{opacity:.4;cursor:default}
+.assessment-end-dialog p+.assessment-end-actions{margin-top:1em}
 
 .device .device-bottom{position:relative;padding:0;gap:0;background:#000;color:#f5f5f5;flex:none;overflow:hidden;font-family:ANOVATORChrome,MiSans,"Microsoft YaHei",sans-serif}
 .device .device-bottom:has(.gn-project-navigation):not(:has(.gn-task-native)){padding-bottom:0}
@@ -104,6 +110,7 @@
 .device.oxygen-screen .oxygen-main{position:absolute;inset:0;margin:0;padding:0;overflow:hidden;scrollbar-gutter:auto;background:#000;color:#f5f5f5}
 .device.oxygen-screen .oxygen-mount{display:block;position:absolute;inset:0;background:#000}
 .device.oxygen-screen>.gn-header{position:absolute;inset:0 0 auto;z-index:2}
+.device.oxygen-screen>.gn-project-header{background:transparent}
 .device.oxygen-screen>.device-bottom{position:absolute;inset:auto 0 111px;z-index:2;height:57px;transition:bottom .34s cubic-bezier(.22,.74,.28,1)}
 .device.oxygen-screen[data-oxygen-stage="ready"]>.device-bottom{bottom:80px}
 .device.oxygen-screen[data-oxygen-stage="result"]>.device-bottom{bottom:108px}
