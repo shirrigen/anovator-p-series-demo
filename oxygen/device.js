@@ -544,6 +544,7 @@ function renderInterface() {
     const back=host.resultBack?.();
     const sessionGlyph=host.resultEndGlyph?.();
     resultEnd.hidden=!back&&(headerExit||sessionGlyph===null);
+    screen.toggleAttribute('data-result-back',!!back);
     resultEnd.toggleAttribute('data-close-out',!!host.directEnd&&!resultEnd.hidden&&!back&&!!host.resultEndEmphasized?.());
     endText.nodeValue=back?'Back':endLabel();
     resultEnd.dataset.action=back?'back':'end';
