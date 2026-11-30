@@ -882,9 +882,8 @@ function groupPage(){
    const repairAtBottom=result&&!state.receiptReturn&&!state.readingReturn&&
      (!bodyReady?id==='body':!directNavigation&&E.next(state)===id);
    const summary=preview?`<dl class="group-values">${preview.map(v=>`<div><dt>${esc(v.label)}</dt><dd><strong>${esc(v.value)}</strong> <small>${esc(v.unit)}</small></dd></div>`).join('')}</dl>`:'';
-   const retry=done||retryPair||repairAtBottom?'':
-     id==='bp'&&!bodyReady?`<p class="muted compact">${routeReview?'Complete body composition before taking your blood pressure.':'请先完成体成分，再测血压。'}</p>`:
-     b('重新测量','fill-test',{id},'small');
+   const canRetry=!done&&!retryPair&&!repairAtBottom&&(id!=='bp'||bodyReady);
+   const retry=canRetry?b('重新测量','fill-test',{id},'small'):'';
    return `<section class="group-member ${done?'is-done':''}"><div><h2>${esc(t(id).name)}</h2>${done?'':`<p>${esc(label)}</p>`}</div>${done?'<strong class="saved-mark">已完成</strong>':!result&&status==='collecting'&&!(id==='body'&&waiting.length)?`<small>${esc(t(id).stages[g.steps[id]])}</small>`:''}${result?(record?summary+b('查看完整结果','select-project',{id},'small'):'<p class="blank-value">—</p>')+retry:''}</section>`;
  }).join('');
  if(!result)return title('体成分与血压',g.phase==='release'?(g.members.some(id=>E.hasComplete(state,id))?'已有结果已保留，请等待设备确认。':'未取得测量结果，请等待设备确认。'):'请保持姿势，等待两项测量结束。')+`<div class="group-members" aria-live="polite">${readings}</div>`+info(g.phase==='release'?'请保持当前姿势，等待可以放松的提示。':'一项完成后，请继续保持姿势。')+`<div class="wrap task-actions">${b('停止两项测量','stop',{},'stop-action')}</div>`;
