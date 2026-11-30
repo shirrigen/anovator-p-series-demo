@@ -38,7 +38,7 @@
 }
 .footer-h10 .project-directory:not(.results-directory) .directory-close span {
   height: 32px;
-  border-color: var(--ink);
+  border-color: #8d8d8d;
   border-radius: 16px;
 }
 .footer-h10 .h10-result-index {

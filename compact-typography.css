@@ -50,7 +50,7 @@
 .direct-navigation .device .device-main .entry-intro h1 {
   font: 400 var(--compact-title-size)/var(--compact-title-line) var(--compact-font);
 }
-.direct-navigation .device .project-directory h1 {
+.direct-navigation .device .project-directory:not(.catalog-directory) h1 {
   font: 700 var(--compact-title-size)/var(--compact-title-line) var(--compact-font);
   letter-spacing: 0;
 }
@@ -86,9 +86,6 @@
   p.st-copy:where(:not(.st-prep-instruction,.st-position-instruction,.st-cover,
     .st-va-instruction,.st-cv-instruction,.st-as-instruction,.st-rt-instruction))
 ) {
-  font: 400 var(--compact-body-size)/var(--compact-body-line) var(--compact-font);
-}
-.direct-navigation .device .project-directory :is(.directory-progress p, .directory-progress span) {
   font: 400 var(--compact-body-size)/var(--compact-body-line) var(--compact-font);
 }
 .direct-navigation .device .device-main :is(

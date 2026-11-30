@@ -776,15 +776,15 @@ function plannedResultRow(id,makeUp){
  const action=status==='Partly recorded'?'Finish':status==='Retest needed'?'Retest':status==='Try again'?'Try again':makeUp?'Make up':'Prepare';
  return directoryRow(id,action,{readings:`<span class="directory-readings">${esc(description)}</span>`,prepare:true});
 }
-function directoryRows(filter,chosen){
- const enabled=new Set(active());
+function directoryRows(tests){
+ const enabled=new Set(tests);
  const represented=new Set(directoryGroups.flatMap(([,ids])=>ids));
  const other=[...enabled].filter(id=>!represented.has(id));
  const groups=other.length?[...directoryGroups,['Other tests',other]]:directoryGroups;
  return groups.map(([title,ids])=>{
-   const rows=ids.filter(id=>enabled.has(id)&&(filter!=='recorded'||canReadResult(id)));
+   const rows=ids.filter(id=>enabled.has(id));
    if(!rows.length)return '';
-   return `<section class="directory-group"><h2>${esc(title)}</h2>${rows.map(id=>directoryRow(id,projectState(id)||(chosen.includes(id)?'In plan':''))).join('')}</section>`;
+   return `<section class="directory-group"><h2>${esc(title)}</h2>${rows.map(id=>directoryRow(id,canReadResult(id)?projectState(id):'')).join('')}</section>`;
  }).join('');
 }
 function renderResultDirectory(){
@@ -813,20 +813,14 @@ function renderResultDirectory(){
 }
 function renderDirectory(){
  if(projectDirectory.mode!=='catalog')return renderResultDirectory();
- const {filter}=projectDirectory;
- const scope=E.scope(state),total=scope.chosen.length,done=scope.chosen.filter(isRecorded).length;
- const count=active().filter(canReadResult).length;
- const rangeButton=(value,name)=>`<button type="button" data-action="directory-filter" data-payload="${esc(JSON.stringify({filter:value}))}" aria-pressed="${filter===value}" data-filter="${value}">${esc(name)}</button>`;
- const tickCount=Math.min(total,8);
- const progress=total?`<div class="directory-progress"><p>${state.scopeMode==='selected'?'Session plan':'Recommended plan'}</p><div><strong>${done} / ${total}</strong><span>tests completed</span></div></div>
-    <div class="directory-progress-line" aria-hidden="true" style="--progress:${done/total*100}%;--segments:${tickCount}"></div>`
-    :'<div class="directory-progress"><p>No results yet</p></div>';
- return `<section class="project-directory" lang="en" role="dialog" aria-modal="true" aria-labelledby="project-directory-title">
-   <img class="directory-logo" src="assets/chrome-v04/header-logo.svg" alt="ANOVATOR" width="104" height="12">
-   <h1 id="project-directory-title">All tests</h1>${progress}
-   <div class="directory-filters" role="group" aria-label="Filter tests">${rangeButton('all','On device · '+active().length)}${rangeButton('recorded','With results · '+count)}</div>
-   <div class="directory-viewport" role="region" aria-label="Tests" tabindex="0">${directoryRows(filter,scope.chosen)||'<p class="directory-empty">No records in this session.</p>'}</div>
-   <div class="directory-actions"><button type="button" class="directory-close" data-action="directory-close"><span>Close</span></button></div>
+ const tests=active(),done=tests.filter(isRecorded).length;
+ return `<section class="project-directory catalog-directory" data-design-node="1660:86322" lang="en" role="dialog" aria-modal="true" aria-labelledby="project-directory-title">
+   <div class="catalog-scrim" data-action="directory-close" aria-hidden="true"></div>
+   <div class="catalog-sheet">
+     <header class="catalog-header"><h1 id="project-directory-title">All tests</h1><span>${done} / ${tests.length} completed</span></header>
+     <div class="directory-viewport" role="region" aria-label="Tests" tabindex="0">${directoryRows(tests)}</div>
+     <div class="directory-actions"><button type="button" class="directory-close" data-action="directory-close"><span>Close</span></button></div>
+   </div>
  </section>`;
 }
 function sessionOverview(){
@@ -1487,9 +1481,9 @@ function mountProjectDirectory(){
    for(const [el] of directory.masked)el.inert=true;
    device.classList.add('has-project-directory');
  }
- const list=$('.directory-viewport'),filter=directory.filter;
- list.scrollTop=directory.scroll[filter];
- list.addEventListener('scroll',()=>{directory.scroll[filter]=list.scrollTop;});
+ const list=$('.directory-viewport');
+ list.scrollTop=directory.scroll;
+ list.addEventListener('scroll',()=>{directory.scroll=list.scrollTop;});
  const hint=$('.directory-scroll-hint');
  if(hint)hint.hidden=list.scrollHeight<=list.clientHeight;
  homeCameraView?.cover(true);
@@ -1509,12 +1503,12 @@ function openProjectDirectory(mode='catalog'){
  if(mode==='tasks'&&(!GN.resultBrowser?.(state,E)||reviewResultBack()))return;
  if(!['catalog','results','tasks'].includes(mode))return;
  projectDirectory={
-   route:state.route,user:state.user.id,mode,filter:'all',scroll:{all:0,recorded:0},
+   route:state.route,user:state.user.id,mode,scroll:0,
    contentTop:$('.device-main')?.scrollTop||0,railLeft:$('.receipt-list')?.scrollLeft||0
  };
  if(mode==='results')projectDirectory.details=Array.from(document.querySelectorAll('.device-main details'),el=>el.open);
  if($('.device'))mountProjectDirectory();else render();
- directMotion?.openOverlay($('.project-directory'));
+ if(mode!=='catalog')directMotion?.openOverlay($('.project-directory'));
  $('.directory-close')?.focus({preventScroll:true});
 }
 function closeProjectDirectory(){
@@ -1526,17 +1520,6 @@ function closeProjectDirectory(){
  if(main)main.scrollTop=contentTop;
  if(rail)rail.scrollLeft=railLeft;
  $(mode==='catalog'?'.device .all-projects':`[data-result-directory="${mode}"]`)?.focus({preventScroll:true});
-}
-function changeDirectoryFilter(filter){
- if(projectDirectory?.mode!=='catalog'||!['all','recorded'].includes(filter)||filter===projectDirectory.filter)return;
- projectDirectory.scroll[projectDirectory.filter]=$('.directory-viewport')?.scrollTop||0;
- projectDirectory.filter=filter;
- const overlay=$('.project-directory');
- if(overlay){
-   overlay.outerHTML=renderDirectory();
-   mountProjectDirectory();
- }else render();
- $(`.directory-filters [data-filter="${filter}"]`)?.focus({preventScroll:true});
 }
 function chooseDirectoryProject(id,prepare=false){
  if(!projectDirectory||!GN.canOpenDirectory(state,E)||!E.allowed(state,id))return;
@@ -1624,7 +1607,6 @@ function act(action,payload={},source){
        $('.device .gn-overview-entry')?.focus({preventScroll:true});
      }
      return;
-   case 'directory-filter':changeDirectoryFilter(payload.filter);return;
    case 'directory-project':chooseDirectoryProject(payload.id,payload.prepare===true);return;
  }
  const replaces=['home-scenario','bp-scenario','oxygen-scenario','stop-scenario','preview-page','screen-preview','seed-scenario','scope-scenario','group-scenario','walk-scenario','wrap-scenario','mandatory-scenario','reset-demo','switch-profile'];
