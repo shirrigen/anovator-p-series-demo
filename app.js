@@ -614,6 +614,7 @@ function hubLanding(){
  const bodyRequired=E.bodyRequired(state);
  if(showHomeDeck())return homeDeck.render({
    selectedId:state.deckProject,
+   fillIcons:homeLayout==='deck',
    cards:active().slice(0,10).map(id=>({
      id,name:id==='posture'?'Posture':projectName(id),
      icon:projectIcon(id),fields:displayFields(id).slice(0,2),
@@ -1170,7 +1171,8 @@ function renderDevice(){
  const identity=!hub&&state.user&&!state.privacyLocked?`<div class="screen-identity${overview?' overview-identity':''}">${overview?'':'<span>本次测量</span>'}<span>${esc(state.user.name||state.user.id)}</span></div>`:'';
  const bodyPreparation=directNavigation&&state.route==='prepare/body';
  const notice=state.message?`<div class="message${bodyPreparation?' direct-body-notice':''}" role="status">${esc(state.message)}</div>`:'';
- const deviceClass=deck?(homeLayout==='deck-glass'?' home-deck-screen home-deck-glass':' home-deck-screen'):capture?' direct-body-capture':usesRecordedResultFooter()?' recorded-footer':'';
+ const deckFinish=homeLayout==='deck-glass'?' home-deck-glass':' home-deck-flat-color home-deck-color-line home-deck-compact home-deck-left';
+ const deviceClass=deck?' home-deck-screen'+deckFinish:capture?' direct-body-capture':usesRecordedResultFooter()?' recorded-footer':'';
  const backdrop=deck?`<div class="deck-backdrop" aria-hidden="true"><div class="deck-camera" data-project="body">${homeCameraSlot('body',liveCameraAvailable)}<img src="assets/home-camera-static-v01/body.png" alt=""></div></div>`:'';
  const header=deck?'':renderDeviceHeader();
  const footer=deck?'':`<div class="device-bottom">${navigation}<div class="device-actions" aria-label="本项操作"></div><footer class="device-footer">${renderSessionFooter()}</footer></div>`;

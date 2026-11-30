@@ -7,37 +7,58 @@
     [96,-20,-41,.97], [157,89,-29,.99], [193,204,-15,1], [209,320,0,1],
     [193,438,15,1], [155,555,29,.99], [96,665,41,.97]
   ];
+  const readingOffsets=[-20,-18,-16,0,16,18,20];
   const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
   const wrap=(value,count)=>((value%count)+count)%count;
 
-  function cardMarkup(card,index,esc){
+  function cardMarkup(card,index,esc,fillIcons){
+    const number=String(index+1).padStart(2,'0');
     const data=card.fields.map(({label,value,unit,missing})=>{
       const content=value==null?(missing?'<span>Not tested</span>':''):`<strong>${esc(value)}<small>${esc(unit)}</small></strong>`;
       return `<div><span>${esc(label)}</span>${content}</div>`;
     }).join('');
     const action=card.locked?'':card.note||card.action;
     const control=card.locked?'':`<button type="button" class="deck-open" aria-label="${esc(card.action+' · '+card.name)}" data-action="open-direct-project" data-payload="${esc(JSON.stringify({id:card.id}))}"></button>`;
+    const icon=fillIcons
+      ? `<span class="deck-icon" style="--deck-icon-mask: url('${esc(card.icon)}')" aria-hidden="true"></span>`
+      : `<img class="deck-icon" src="${esc(card.icon)}" alt="" draggable="false" width="34" height="34">`;
     return `<article class="deck-card" data-deck-card="${esc(card.id)}" aria-hidden="true">
       <div class="deck-face">
-        <h2>${esc(card.name)}</h2>
-        <p class="deck-status">${esc(card.status)}</p>
+        <h2 dir="auto">${esc(card.name)}</h2>
+        <div class="deck-meta">
+          <span class="deck-number" aria-hidden="true">${number}</span>
+          <p class="deck-status">${esc(card.status)}</p>
+        </div>
         <div class="deck-fields">${data}</div>
         ${action?`<span class="deck-action">${esc(action)}</span>`:''}
-        <img class="deck-icon" src="${esc(card.icon)}" alt="" draggable="false" width="34" height="34">
+        ${icon}
       </div>
       <button class="deck-turn" type="button" data-deck-select="${index}" tabindex="-1" aria-label="${esc('Preview '+card.name)}"></button>
       ${control}
     </article>`;
   }
 
-  function render({selectedId,cards},esc){
+  function render({selectedId,cards,fillIcons=false},esc){
     selected=Math.max(0,cards.findIndex(card=>card.id===selectedId));
     return `<section class="hub-stage deck-stage" lang="en" aria-label="Measurement home">
       <div class="deck-stack" role="region" aria-label="Project previews. Use the up and down arrow keys to browse." tabindex="0">
-        ${cards.map((card,i)=>cardMarkup(card,i,esc)).join('')}
+        ${cards.map((card,i)=>cardMarkup(card,i,esc,fillIcons)).join('')}
       </div>
       <span class="gn-sr-only" data-deck-announcement aria-live="polite"></span>
     </section>`;
+  }
+
+  function fitTitles(cards,minSize){
+    for(const card of cards){
+      const title=card.querySelector('h2');
+      title.style.removeProperty('font-size');
+      const preferredSize=parseInt(getComputedStyle(title).fontSize,10);
+      for(let size=preferredSize-1;size>=minSize&&title.scrollWidth>title.clientWidth;size--){
+        title.style.fontSize=size+'px';
+      }
+      if(title.scrollWidth>title.clientWidth)card.title=title.textContent;
+      else card.removeAttribute('title');
+    }
   }
 
   function mount(device,onSelect){
@@ -51,12 +72,22 @@
     const count=cards.length;
     const cardWidth=cards[0].offsetWidth;
     const cardHeight=cards[0].offsetHeight;
+    const fittedTitles=device.classList.contains('home-deck-color-line');
+    const shift=device.classList.contains('home-deck-left')?-28:0;
+    const minSize=device.classList.contains('home-deck-compact')?14:15;
+    const positions=fittedTitles?stops.map(([x,y,angle,scale],i)=>[x+shift,y+readingOffsets[i],angle,scale]):stops;
+    if(fittedTitles){
+      fitTitles(cards,minSize);
+      document.fonts?.ready.then(()=>{
+        if(stack.isConnected)fitTitles(cards,minSize);
+      });
+    }
 
     function place(index){
       cards.forEach((card,i)=>{
         const relative=wrap(i-index+count/2,count)-count/2;
-        const slot=clamp(relative+3,0,stops.length-1);
-        const left=stops[Math.floor(slot)],right=stops[Math.ceil(slot)];
+        const slot=clamp(relative+3,0,positions.length-1);
+        const left=positions[Math.floor(slot)],right=positions[Math.ceil(slot)];
         const [x,y,angle,scale]=left.map((value,j)=>value+(right[j]-value)*(slot%1));
         const top=y-cardHeight/2;
         card.style.transform=`translate3d(${x-cardWidth/2}px,${top}px,0) rotate(${angle}deg) scale(${scale})`;
@@ -76,8 +107,9 @@
         if(open[i])open[i].hidden=!current;
         turn[i].hidden=current;
       });
-      announcement.textContent=`${cards[selected].querySelector('h2').textContent}, ${cards[selected].querySelector('.deck-status').textContent}`;
-      onSelect(cards[selected].dataset.deckCard);
+      const card=cards[selected];
+      announcement.textContent=`${card.querySelector('.deck-number').textContent}, ${card.querySelector('h2').textContent}, ${card.querySelector('.deck-status').textContent}`;
+      onSelect(card.dataset.deckCard);
     }
 
     settle(selected);

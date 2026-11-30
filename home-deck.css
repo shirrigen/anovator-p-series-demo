@@ -146,10 +146,22 @@
   letter-spacing: 0;
   font-weight: 700;
 }
-.device .deck-status {
+.deck-meta {
   position: absolute;
   top: 34px;
   left: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.deck-number {
+  min-width: 16px;
+  color: var(--deck-number-ink, var(--deck-secondary));
+  font: 700 10px / 14px ANOVATORChrome, MiSans, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.deck-card.is-current .deck-number { color: var(--deck-number-ink, var(--deck-ink)); }
+.device .deck-status {
   display: flex;
   align-items: center;
   gap: 6px;
@@ -218,7 +230,7 @@
 }
 .device .deck-open:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
 
-/* One neutral smoke surface, with the project colour carried by small marks. */
+/* Smoke glass, with project colour carried by the number. */
 .home-deck-glass .deck-camera {
   opacity: .40;
   filter: none;
@@ -228,6 +240,7 @@
   --deck-secondary: #bdbfc6;
   --deck-icon-tone: brightness(0) invert(1);
   --glass-accent: #e7eaf1;
+  --deck-number-ink: var(--glass-accent);
   background: #222329;
   box-shadow: 0 14px 25px #0007, 0 2px 5px #0009, inset 0 1px 0 #ffffff24;
 }
@@ -252,39 +265,48 @@
   border-top-color: #c4c5d259;
   border-left-color: #b1b1be45;
 }
-.home-deck-glass .deck-fields {
-  border-top-color: #c0bec435;
-}
-.home-deck-glass .deck-fields::before {
-  content: "";
-  position: absolute;
-  top: -1px;
-  left: 0;
-  width: 20px;
-  height: 1px;
-  background: var(--glass-accent);
-}
-.home-deck-glass .deck-fields::after {
-  content: "";
-  position: absolute;
-  top: -3px;
-  left: 24px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--glass-accent);
-}
-.home-deck-glass .deck-face::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  top: 9px;
-  width: 5px;
-  height: 22px;
-  clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 80%);
-  background: var(--glass-accent);
-}
 .home-deck-glass .deck-icon { opacity: .87; }
+
+/* Matte card faces and project colours for the flat deck. */
+.home-deck-flat-color .deck-card {
+  --deck-ink: #f3f2ef;
+  --deck-secondary: #c8c6c3;
+  --project-color: #e9eaf0;
+  background: #191919;
+  border-radius: 5px;
+  box-shadow: 0 3px 6px #0008;
+}
+.home-deck-flat-color .deck-card.is-current { background: #292725; }
+.home-deck-flat-color [data-deck-card="body"] { --project-color: #ffcb45; }
+.home-deck-flat-color [data-deck-card="bp"] { --project-color: #ef0a6a; }
+.home-deck-flat-color [data-deck-card="oxygen"] { --project-color: #12e6d0; }
+.home-deck-flat-color [data-deck-card="posture"] { --project-color: #a376ff; }
+.home-deck-flat-color [data-deck-card="shoulder"] { --project-color: #ff792e; }
+.home-deck-flat-color [data-deck-card="lung"] { --project-color: #52e68a; }
+.home-deck-flat-color [data-deck-card="grip"] { --project-color: #d9ed33; }
+.home-deck-flat-color [data-deck-card="vision"] { --project-color: #7a88ff; }
+.home-deck-flat-color [data-deck-card="color"] { --project-color: #ff5d54; }
+.home-deck-flat-color [data-deck-card="astigmatism"] { --project-color: #36bfff; }
+.home-deck-flat-color .deck-face { border: 0; }
+:is(.home-deck-flat-color, .home-deck-glass) .deck-fields { border-top-color: #ffffff26; }
+
+.home-deck-color-line .deck-card { --deck-number-ink: var(--project-color); width: 256px; }
+.home-deck-color-line.home-deck-compact .deck-card { width: 214px; }
+.device.home-deck-color-line .deck-face h2 {
+  right: 43px;
+  width: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ANOVATORChrome, MiSans, "Microsoft YaHei", system-ui, sans-serif;
+}
+.device.home-deck-color-line.home-deck-compact .deck-face h2 { font-size: 15px; }
+.home-deck-color-line .deck-icon {
+  background: var(--project-color);
+  mask: var(--deck-icon-mask) center / contain no-repeat;
+  filter: none;
+  pointer-events: none;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .deck-stack.is-mounted .deck-card { transition: none; }
