@@ -129,12 +129,13 @@
       const displayLabel = button.dataset.action === 'posture-finish-view'
         ? label.replace(/^Finish with /, 'Finish with\n')
         : label;
-      button.replaceChildren(span(displayLabel));
+      const icon = button.dataset.h10Slot === 'task-secondary' ? button.querySelector('.gn-utility') : null;
+      button.replaceChildren(...[icon, span(displayLabel)].filter(Boolean));
     }
     button.setAttribute('aria-label', visibleLabel(button, original, state) || label);
   }
 
-  function placeRow(row, state) {
+  function placeRow(row, state, headerExit) {
     const buttons = Array.from(row.children).filter(el => el.matches('button'));
     if (!buttons.length) return;
     const active = button => button.dataset.action;
@@ -157,8 +158,11 @@
     // Rare management combinations retain their ordinary flow layout.
     if (quiet.length || buttons.some(b => b !== left && b !== middle && b !== right)) return;
     row.classList.add('h10-row');
+    const taskSecondary = headerExit && !left &&
+      ['skip', 'skip-stopped', 'retest', 'posture-retake-view'].includes(middle?.dataset.action);
+    row.classList.toggle('h10-project-row', headerExit && !left && (!middle || taskSecondary));
     if (left) left.dataset.h10Slot = ending ? 'session' : 'return';
-    if (middle) middle.dataset.h10Slot = stop ? (right && !left ? 'stop-with-action' : 'stop') : 'middle';
+    if (middle) middle.dataset.h10Slot = stop ? (right && !left ? 'stop-with-action' : 'stop') : taskSecondary ? 'task-secondary' : 'middle';
     if (right) right.dataset.h10Slot = 'right';
     buttons.forEach(b => setActionCopy(b, state));
     if (right && !middle && (
@@ -284,7 +288,7 @@
       screen.classList.add('h10-oxygen');
       const css = document.createElement('link');
       css.rel = 'stylesheet';
-      css.href = 'footer-h10-oxygen.css';
+      css.href = 'footer-h10-oxygen.css?v=a2c74d0c75ba';
       screen.getRootNode().append(css);
     }
     const readyEnd = screen.querySelector('#action-end-text');
@@ -327,7 +331,7 @@
       paperActions(device, state);
       const row = device.querySelector('.gn-action-row');
       if (row) {
-        placeRow(row, state);
+        placeRow(row, state, !!device.querySelector('.gn-project-exit'));
         updatePositionInstruction(device, state);
       }
     },

@@ -69,7 +69,8 @@ if(directNavigation&&state.completedResultRevision===undefined&&state.route.star
 }
 const oxygenHost=typeof window.ANOVATOR_OXYGEN_HOST==='function'?window.ANOVATOR_OXYGEN_HOST({getState:()=>state,E,run,persist,render,automatic:()=>automaticDemo,
   resultControls:routeReview?()=>reviewResultControls('oxygen'):undefined,resultBack:resultFooterBack,
-  resultEndGlyph:reviewResultEndGlyph,directEnd:directNavigation,requestEnd:openDirectEnd,resultEndEmphasized}):null;
+ resultEndGlyph:reviewResultEndGlyph,directEnd:directNavigation,requestEnd:openDirectEnd,resultEndEmphasized,
+ sessionExitInHeader:hasProjectHeader}):null;
 const oxygenPage=()=>oxygenHost?oxygenHost.isPage(state):/^(prepare|measure|result)\/oxygen$/.test(state.route)&&!!state.user&&!state.selectedHistory&&!state.privacyLocked&&E.allowed(state,'oxygen');
 function oxygenScreen(){
  const navigation=directNavigation?GN.navigation(state,E,b,null,true):
@@ -320,6 +321,7 @@ function resultContinuation(){
 }
 function resultActions(id){
  if(singleBody()){
+   if(hasProjectHeader())return `<div class="wrap task-actions">${b('重新测量','retest',{id})}${historyEntry()}</div>`;
    const reportReady=directNavigation?canEndFromResult():E.mandatoryReady(state);
    return `<div class="wrap task-actions">${reportReady?b('结束本次测量','end',{},'primary')+b('重新测量','retest',{id}):b('重新测量','retest',{id},'primary')+b('退出本次测量','end')}${historyEntry()}</div>`;
  }
@@ -1002,7 +1004,8 @@ function renderSessionFooter(){
  const layer=GN.taskLayer?.(state);
  if(layer==='measure')return '';
  if(fromHomeDeckResult())return b('Back','return-to-preview',{},'result-return');
- if(directNavigation){
+ const projectHeader=hasProjectHeader();
+ if(directNavigation&&!projectHeader){
    if(state.route.startsWith('result/')||state.route==='group-result'){
      if(singleBody()||!canEndFromResult())return '';
      const emphasize=resultEndEmphasized()&&!(h10Footer&&state.route==='result/posture');
@@ -1014,14 +1017,14 @@ function renderSessionFooter(){
      return (E.bodyRequired(state)?E.mandatoryReady(state):valid())?'':b('Exit session','end',{},'quiet session-end');
    }
  }
- if(layer==='prepare'&&!singleBody()){
+ if(layer==='prepare'&&!directNavigation&&!singleBody()){
    if(state.mode==='retest')return '';
    return b('Back to My tests','preview-home',{},'result-return');
  }
  if(GN.hasNavigation(state,E)){
    const back=resultFooterBack();
    if(back)return b(back.label,back.action,back.payload,'result-return');
-   if(directNavigation)return '';
+   if(directNavigation||projectHeader)return '';
    const english=onHome()||state.pendingTest==='bp'&&['recovery','prerequisites'].includes(state.route)||/^(prepare|result)\/bp$/.test(state.route);
    const text=english?(E.mandatoryReady(state)?'End session':'Exit session'):(E.mandatoryReady(state)?'结束本次测量':'退出本次测量');
    return b(text,'end',{},'quiet session-end');
@@ -1037,8 +1040,9 @@ function renderSessionFooter(){
  }
  if(singleBody()){
    const route=state.route,isResult=route==='result/body',isPreparing=route==='prepare/body';
-   return (isPreparing&&!state.acq?historyEntry():'')+'<span class="spacer"></span>'+(!isResult&&route!=='consent'?b(E.mandatoryReady(state)?'结束本次测量':'退出本次测量','end'):'');
+   return (isPreparing&&!state.acq?historyEntry():'')+(!projectHeader&&!isResult&&route!=='consent'?'<span class="spacer"></span>'+b(E.mandatoryReady(state)?'结束本次测量':'退出本次测量','end'):'');
  }
+ if(projectHeader)return '';
  if(['home','results'].includes(state.route))return E.scope(state).complete?'':b(E.mandatoryReady(state)?'结束本次测量':'退出本次测量','end',{},'quiet session-end');
  return (state.route!=='standby'?b('测量首页','home'):'')+`<span class="session-count">${E.scope(state).chosen.length?'已完成 '+E.scope(state).done.length+'/'+E.scope(state).chosen.length:'尚未选择项目'}</span><span class="spacer"></span>`+b(E.mandatoryReady(state)?'结束本次测量':'退出本次测量','end',{},'quiet session-end');
 }

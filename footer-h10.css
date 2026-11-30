@@ -186,7 +186,9 @@
 .h10-row > [data-h10-slot="session"] { --h10-left: 0px; --h10-width: 72px; }
 .h10-row > [data-h10-slot="return"] { --h10-left: 0px; --h10-width: 120px; }
 .h10-row > [data-h10-slot="middle"] { --h10-left: 80px; --h10-width: 88px; }
+.h10-row > [data-h10-slot="task-secondary"] { --h10-left: 0px; --h10-width: 68px; }
 .h10-row > [data-h10-slot="right"] { --h10-left: 176px; --h10-width: 152px; }
+.h10-project-row > [data-h10-slot="right"] { --h10-left: 188px; --h10-width: 140px; }
 .h10-row > [data-h10-slot="wide"] { --h10-left: 152px; --h10-width: 176px; }
 .h10-row > [data-h10-slot="stop"] { --h10-left: 108px; --h10-width: 112px; }
 .h10-row > [data-h10-slot="stop-with-action"] { --h10-left: 48px; --h10-width: 112px; }
@@ -205,6 +207,12 @@
   gap: 4px;
 }
 .mo-flow-review.footer-h10 .device .device-bottom .h10-row > [data-h10-slot="middle"] { padding: 0; }
+.mo-flow-review.footer-h10 .device .device-bottom .h10-row > [data-h10-slot="task-secondary"] {
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  color: var(--review-dim);
+}
 .mo-flow-review.footer-h10 .device .device-bottom .h10-row > .close-out-end[data-h10-slot="session"] {
   justify-content: center;
   padding: 0;
@@ -266,6 +274,13 @@
 .mo-flow-review.footer-h10 .device .device-bottom .h10-row .gn-forward-copy strong {
   line-height: 14px;
   white-space: nowrap;
+}
+.mo-flow-review.footer-h10 .device .device-bottom .h10-project-row .gn-forward-copy {
+  align-items: flex-end;
+  text-align: right;
+}
+.mo-flow-review.footer-h10 .device .device-bottom .h10-project-row .gn-forward-copy strong {
+  white-space: normal;
 }
 .mo-flow-review.footer-h10 .device .device-bottom .h10-row > [data-h10-slot="wide"] .gn-forward-copy strong {
   line-height: 12px;

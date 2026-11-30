@@ -524,7 +524,9 @@ function renderInterface() {
   byId('actions-measuring').hidden=view!=='measuring'||!!actions;
   byId('actions-measuring').inert=!!exiting||released;
   byId('actions-result').hidden=!outcome;
-  readyEnd.hidden=host.directEnd&&!s.retesting;
+  const headerExit=!!host.sessionExitInHeader?.();
+  screen.toggleAttribute('data-session-exit-in-header',headerExit);
+  readyEnd.hidden=(headerExit||host.directEnd)&&!s.retesting;
   byId('action-end-text').textContent=s.retesting?'Cancel retest':'End session';
   screen.querySelector('[data-action="skip"]').hidden=s.retesting;
   screen.querySelector('[data-action="start"]').disabled=!signed;
@@ -541,7 +543,7 @@ function renderInterface() {
     nextButton.setAttribute('aria-label',destination?(repair?destination.label:destination.caption+' · '+destination.label):'');
     const back=host.resultBack?.();
     const sessionGlyph=host.resultEndGlyph?.();
-    resultEnd.hidden=sessionGlyph===null&&!back;
+    resultEnd.hidden=!back&&(headerExit||sessionGlyph===null);
     resultEnd.toggleAttribute('data-close-out',!!host.directEnd&&!resultEnd.hidden&&!back&&!!host.resultEndEmphasized?.());
     endText.nodeValue=back?'Back':endLabel();
     resultEnd.dataset.action=back?'back':'end';

@@ -127,6 +127,28 @@
 }
 .screen.h10-oxygen .actions .action-next[data-repair] .next-disc { display: none; }
 
+.screen.h10-oxygen[data-session-exit-in-header] #actions-ready:not(:has(.action-end:not([hidden]))) .action-skip,
+.screen.h10-oxygen[data-session-exit-in-header]:not([data-result-back]) #actions-result .action-retest {
+  --h10-left: 16;
+  --h10-width: 68;
+  justify-content: center;
+  gap: calc(6 * var(--u));
+  padding: 0;
+}
+.screen.h10-oxygen[data-session-exit-in-header] #actions-result .action-retest img {
+  display: block;
+  width: calc(18 * var(--u));
+  height: calc(18 * var(--u));
+}
+.screen.h10-oxygen[data-session-exit-in-header] .actions :is(.action-start, .action-next) {
+  --h10-left: 204;
+  --h10-width: 140;
+}
+.screen.h10-oxygen[data-session-exit-in-header] .action-next:not([data-repair]) > span:first-child {
+  flex: 1 1 auto;
+  text-align: right;
+}
+
 .screen.h10-oxygen :is(.actions .action-stop, .branch-actions > [data-action="stop"]) {
   --h10-left: 124;
   --h10-width: 112;

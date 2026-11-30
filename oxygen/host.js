@@ -2,7 +2,7 @@
 // adopts both readings, increments revisions and builds reports.
 window.ANOVATOR_OXYGEN_HOST = function createOxygenHost({
   getState,E,run,persist,render,automatic,resultControls,resultBack,resultEndGlyph,
-  directEnd=false,requestEnd,resultEndEmphasized
+  directEnd=false,requestEnd,resultEndEmphasized,sessionExitInHeader
 }) {
   let current=null, loading=null, queued=false;
   const oxygenPage=s=>/^(prepare|measure|result)\/oxygen$/.test(s.route)&&!!s.user&&!s.privacyLocked&&!s.selectedHistory&&E.allowed(s,'oxygen');
@@ -17,7 +17,7 @@ window.ANOVATOR_OXYGEN_HOST = function createOxygenHost({
   })[stage]||'待准备';
   function load(){
     if(!loading)loading=Promise.all(['template','artwork','three','material','device'].map(name=>new Promise((resolve,reject)=>{
-      const script=document.createElement('script');script.src='oxygen/'+name+'.js';
+      const script=document.createElement('script');script.src='oxygen/'+name+'.js'+(name==='device'?'?v=4f70c223125a':'');
       script.onload=resolve;script.onerror=()=>{script.remove();reject(new Error(name));};document.head.append(script);
     }))).catch(e=>{loading=null;throw e;});
     return loading;
@@ -61,7 +61,7 @@ window.ANOVATOR_OXYGEN_HOST = function createOxygenHost({
     const active=id=>valid()&&s.acq?.testId==='oxygen'&&s.acq.id===id;
     return {
       automatic, snapshot:()=>snapshot(s),next:()=>destination(s),canMakeReport:()=>E.canMakeCurrentReport(s),
-      resultBack,resultEndGlyph,resultEndEmphasized,directEnd,
+      resultBack,resultEndGlyph,resultEndEmphasized,directEnd,sessionExitInHeader,
       retryView(){if(valid()){view.instrument?.dispose();current=null;repaint();}},
       begin(){if(!valid()||s.route!=='prepare/oxygen'||s.acq)return null;command('start-measure',{id:'oxygen'});return s.acq?.testId==='oxygen'?s.acq.id:null;},
       retest(){return command('retest',{id:'oxygen',returnRoute:'result/oxygen'})&&s.route==='prepare/oxygen';},
