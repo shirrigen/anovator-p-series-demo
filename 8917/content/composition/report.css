@@ -1,0 +1,87 @@
+/* The native report owns text, rails and all measurement actions. Its live
+   background is the same canvas as the surrounding home scene. */
+html.composition-studio, html.composition-studio body,
+html.composition-studio #app :is(.device-viewport,.device,.device-main,.device-top,.device-bottom,.device-actions,.gn-header-native,.body-wrap,.body-screen){
+  background:transparent !important;
+}
+html.composition-studio{color-scheme:dark}
+html.composition-studio #app .device-top .gn-logo{inset:0 60px auto;width:240px;height:48px;display:grid;place-items:center;overflow:visible}
+html.composition-studio #app .gn-logo>.composition-project-title{position:static;width:auto;height:auto;mask:none;overflow:visible}
+html.composition-studio #app .task-arc-actions .gn-forward-copy strong{display:none}
+html.composition-studio #app .gn-task-native .task-arc-actions{
+  background:transparent url('/anovator-p-series-demo/8917/content/composition/report-deck.svg') center top/100% 100% no-repeat;
+}
+html.composition-studio .body-screen :is(.body-overview-art,.body-focus-art,.review-result-arrival,.review-capture-outgoing){visibility:hidden !important}
+html.composition-studio .body-screen[data-body-stage]::before{display:none}
+/* Four report bands from 410:5400, graded for the warm P-series studio. */
+.composition-studio .body-screen [data-tone=above],.composition-studio .body-screen[data-tone=above]{--band:#e99a76}
+.composition-studio .body-screen [data-tone=within],.composition-studio .body-screen[data-tone=within]{--band:#95c2a2}
+.composition-studio .body-screen [data-tone=below],.composition-studio .body-screen[data-tone=below]{--band:#a6b3d3}
+.composition-studio .body-screen [data-tone=value],.composition-studio .body-screen[data-tone=value]{--band:#cdc5b9}
+.composition-studio .body-metric-row .review-result-line i{
+  box-shadow:0 0 9px color-mix(in srgb,var(--band),transparent 82%);
+}
+.mo-flow-review .body-metric-row[data-tone=above] .review-result-line i{
+  background:linear-gradient(90deg,#381519,#853a32 21%,#bd5845 42%,#e38561 66%,#edac85 86%,#f6ddc5);
+}
+.mo-flow-review .body-metric-row[data-tone=within] .review-result-line i{
+  background:linear-gradient(90deg,#152825,#345e50 21%,#568b74 42%,#7eb298 66%,#a2c8ab 86%,#dce4ce);
+}
+.mo-flow-review .body-metric-row[data-tone=below] .review-result-line i{
+  background:linear-gradient(90deg,#242137,#48466e 21%,#66668e 42%,#8796b9 66%,#a9b8ce 86%,#d7dbe5);
+}
+.mo-flow-review .body-metric-row[data-tone=value] .review-result-line i{
+  background:linear-gradient(90deg,#24211f,#e9e3d8);
+}
+.mo-flow-review .body-metric-row[data-tone=value][data-payload*="height"] .review-result-line i{
+  background:linear-gradient(90deg,#24211f,#635f58 34.55%,#a9a397 63.82%,#e9e3d8);
+}
+/* The arc tracks the G01 device samples, including a genuinely indeterminate start.
+   Its baseline spans the same 481px radius as the result actions. */
+.mo-flow-review #app .body-screen .body-capture-cue:has(path.review-capture-value){
+  position:absolute;left:0;top:464px;width:360px;height:128px;display:block;border:0;transform:none;background:none;overflow:visible;
+}
+.mo-flow-review #app .body-capture-cue:has(path) svg{transform:none;inset:0;width:360px;height:128px}
+/* Keep the measuring film visible through the dark deck; only completed
+   samples carry the same magenta as the home navigation accent. */
+.mo-flow-review .body-capture-cue #body-deck stop:first-child{stop-color:#1a151b;stop-opacity:.94}
+.mo-flow-review .body-capture-cue #body-deck stop:nth-child(2){stop-color:#100e12;stop-opacity:.95}
+.mo-flow-review .body-capture-cue #body-deck stop:last-child{stop-color:#08080a;stop-opacity:.98}
+.mo-flow-review #app .body-capture-cue path.review-capture-track{stroke:#493540;opacity:1;stroke-width:1.25px;animation:none}
+.mo-flow-review #app .body-capture-cue path.review-capture-value{stroke:#ef0a6a;stroke-width:2px;stroke-linecap:round}
+.mo-flow-review #app .body-capture-cue:has(path) .review-capture-percent{
+  position:absolute;left:0;top:18px;width:100%;height:auto;display:block;text-align:center;
+  color:#f2ebef;font:24px/30px ContinuityGood,Arial,sans-serif;
+}
+.mo-flow-review #app .body-capture-cue:has(path) .review-capture-percent small{color:#c0b6bc;font:12px/16px ProjectMiSans,Arial,sans-serif;margin-left:2px}
+.mo-flow-review #app .body-capture-cue:not([aria-valuenow]) .review-capture-percent{visibility:hidden}
+.mo-flow-review #app [data-body-stage=measure] .review-capture-status{top:416px}
+.mo-flow-review #app [data-body-stage=measure] .review-capture-hint{top:437px}
+@media (prefers-reduced-motion:no-preference){
+  .mo-flow-review .body-measure-media video:not([data-presented]){opacity:0}
+  .mo-flow-review .body-measure-media video[data-presented]{opacity:1;transition:opacity 120ms linear}
+}
+/* Leave the header/footer mattes opaque. Fading a matte with its icons would
+   expose the light native device viewport for part of the dissolve. */
+html[data-body-launch] #app .device:has([data-body-stage=measure]){background-color:#000}
+html[data-body-launch=hold] #app :is(.gn-header-native>*,.body-measure-copy,.body-capture-cue,.review-capture-status,.review-capture-hint,.device-bottom>* ){opacity:0}
+html[data-body-launch=reveal] #app :is(.gn-header-native>*,.body-measure-copy,.body-capture-cue,.review-capture-status,.review-capture-hint,.device-bottom>* ){animation:body-launch-readings 190ms 65ms ease-out backwards}
+@keyframes body-launch-readings{from{opacity:0}to{opacity:1}}
+.composition-project-title{font:400 12px/16px ProjectMiSans,Arial,sans-serif;color:#f5f5f5}
+html.composition-capture-exit,html.composition-capture-exit body,html.composition-capture-exit #app,
+html.composition-capture-exit .device-viewport,html.composition-capture-exit .device,html.composition-capture-exit .device-top{background:#070707!important}
+
+@media(prefers-reduced-motion:no-preference){
+  .composition-studio .device[data-composition-entry] :is(.device-top,.body-title){animation:composition-ink-in 270ms ease-out both}
+  .composition-studio .device[data-composition-entry] :is(.body-results-meta,.review-legend){animation:composition-ink-in 270ms 35ms ease-out both}
+  .composition-studio .device[data-composition-entry] .body-metric-list>li{
+    animation:composition-row-in 315ms var(--body-row-delay,40ms) cubic-bezier(.18,.74,.29,1) both;
+  }
+  .composition-studio .device[data-composition-entry] .body-metric-list .review-result-line i{
+    animation:composition-band-in 350ms var(--body-row-delay,40ms) cubic-bezier(.22,.72,.28,1) backwards;
+  }
+  .composition-studio .device[data-composition-entry] .device-bottom{animation:composition-ink-in 270ms 125ms ease-out both}
+  @keyframes composition-ink-in{from{opacity:0}to{opacity:1}}
+  @keyframes composition-row-in{from{opacity:0;translate:0 3px}to{opacity:1;translate:0 0}}
+  @keyframes composition-band-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+}

@@ -1,0 +1,173 @@
+/* Result values on the 360 × 640 device. Match the role of the field first.
+   Equal readings share a size; collection counts and reference ranges are context. */
+#scene-result, #balance-result {
+  --result-primary: 48px;
+  --result-comparison: 32px;
+  --result-context: 16px;
+  --result-face: ContinuityGood, ContinuityMi, sans-serif;
+  --result-ink: #f3eee5;
+  --result-label: #d2c9bc;
+  --result-unit: #c6bbaa;
+  --result-grade: #e5cca7;
+  --result-rule: #d5be9a35;
+}
+#scene-result :is(.rt-res-hero > :not(.rt-res-count) dd, .lung-volume:not(.missing) dd,
+    .rs-sport-reading:is([data-field="reps"],[data-field="jumpHeight"]) strong,
+    .eq-hero dd strong, .grip-stat-value),
+#balance-result .br-metric[data-metric="score"] strong {
+  font-size: var(--result-primary);
+  line-height: 54px;
+}
+#scene-result :is(.rs-shoulder td[data-motion]:not(.rs-shoulder-missing), .rs-sport-reading[data-field="peakPower"] strong, .rt-res-detail dd),
+#balance-result .br-metric[data-metric="hold"] strong {
+  font-size: var(--result-comparison);
+  line-height: 38px;
+}
+#scene-result :is(.lung-exhalation dd,.rs-push-score,.rs-result-forces .rs-sport-value strong,
+    .rs-sport-reading:is([data-field="relativePower"],[data-field="absoluteStrength"]) strong,
+    .rt-res-count dd, .lung-attempt dd, .rs-push-attempts, .rs-sport-reading[data-field="duration"] strong,
+    .eq-reference dd strong) {
+  font-size: var(--result-context);
+  line-height: 20px;
+}
+#scene-result :is(.rt-res-hero > :not(.rt-res-count) dd small, .rs-result-hero > :first-child .rs-sport-value small,
+    .lung-volume dd small, .eq-hero dd small, .grip-stat-value small),
+#balance-result .br-metric[data-metric="score"] dd > span {
+  font-size: 16px;
+}
+#scene-result :is(.rs-shoulder-unit, .rs-sport-reading[data-field="peakPower"] .rs-sport-value small),
+#balance-result .br-metric[data-metric="hold"] dd > span {
+  font-size: 14px;
+}
+#scene-result :is(.rt-res-detail dd small, .lung-meta dd small, .rs-push-rating small, .rs-result-forces .rs-sport-value small,
+    .rs-sport-reading:is([data-field="relativePower"],[data-field="absoluteStrength"]) .rs-sport-value small) {
+  font-size: 12px;
+}
+/* The clip stays above the readings. Both columns align down the chart and
+   exercise reference, with all data clear of the fixed 52 px action footer. */
+#scene-result[data-project="oxygen"] {
+  background:linear-gradient(180deg,transparent 26%,rgba(10,9,8,.22) 38%,rgba(10,9,8,.89) 51%,#090807 67%);
+}
+#scene-result[data-project="oxygen"] .rs-data {
+  top:257px; bottom:55px; box-sizing:border-box;
+  display:flow-root; overflow:visible;
+}
+.eq-result[data-kind="oxygen"] .eq-hero { padding-bottom:15px; grid-template-columns:142px minmax(0,1fr); gap:12px; }
+.eq-result[data-kind="oxygen"] .eq-hero dd { margin:-2px 0 0; }
+#scene-result[data-project="oxygen"] .eq-hero dd small {position:relative;left:-1px;top:-1px}
+#scene-result[data-project="oxygen"] .eq-hero dd strong { line-height:58px; }
+.eq-result[data-kind="oxygen"] .eq-trend,
+.eq-result[data-kind="oxygen"] .ox-exercise { margin:0; padding:0; border:0; }
+.eq-result[data-kind="oxygen"] .ox-exercise { margin-top:13px; }
+.eq-result[data-kind="oxygen"] .ox-section-title {
+  display:flex; justify-content:space-between; align-items:baseline; gap:8px;
+  margin:0; height:19px; font-size:12px; line-height:19px; font-weight:400; color:#c7bcab;
+}
+.eq-result[data-kind="oxygen"] .ox-section-title strong { color:#e9e2d8; font-size:14px; line-height:19px; }
+.eq-result[data-kind="oxygen"] .eq-trend figcaption span { font-size:13px; }
+.ox-trend-summary b {color:var(--result-ink);font:700 13px/16px var(--result-face)}
+.eq-result[data-kind="oxygen"] .eq-trend svg { height:39px; margin-top:3px; }
+.eq-trend path.ox-trend-area { fill:url(#ox-trend-wash); stroke:none; }
+.eq-trend .ox-trend-mean { stroke:#d7cbb7; stroke-width:.85; stroke-opacity:.5; stroke-dasharray:2 4; }
+.eq-trend path.ox-trend-line { stroke:#d9c1a1; stroke-width:1.65; stroke-linejoin:round; }
+.eq-trend .ox-trend-end { fill:#f3e6d5; stroke:#8f785e; stroke-width:1.4; }
+.ox-trend-axis { display:flex; justify-content:space-between; color:#c2b8ac; font-size:11px; line-height:14px; }
+.eq-result[data-kind="oxygen"] .eq-reference {
+  display:grid; grid-template-columns:1fr; gap:5px;
+  margin:8px 0 0; padding:0; border:0;
+}
+.eq-result[data-kind="oxygen"] .eq-reference > div { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; height:19px; }
+.eq-result[data-kind="oxygen"] .eq-reference dt { margin-top:2px; font-size:13px; line-height:17px; }
+.eq-result[data-kind="oxygen"] .eq-reference dd { margin:0; color:#e3dbcf; line-height:19px; text-align:right; }
+#scene-result[data-project="oxygen"] .eq-reference dd strong {
+  font-size:var(--result-context); font-variant-numeric:tabular-nums; line-height:19px;
+  letter-spacing:0; white-space:nowrap;
+}
+.eq-result[data-kind="oxygen"] .ox-missing { margin:3px 0 5px; color:#bdb3a6; font-size:12px; line-height:16px; }
+.eq-result[data-kind="oxygen"] .eq-grade { margin-top:4px; padding-top:4px; font-size:12px; }
+.eq-result[data-kind="oxygen"] .ox-legacy-zone { display:flex; justify-content:space-between; align-items:baseline; grid-column:1/-1; }
+#scene-result[data-project="oxygen"] .eq-grade { align-items:start; gap:12px; }
+#scene-result[data-project="oxygen"] .eq-grade span { flex-shrink:0; }
+#scene-result[data-project="oxygen"] .eq-grade strong { max-width:184px; text-align:left; line-height:16px; overflow-wrap:anywhere; }
+#scene-result .rs-shoulder-unit { vertical-align:super; font-weight:500; }
+#scene-result .rs-push-rating { min-width:0; overflow-wrap:anywhere; }
+#scene-result .lung-volume.missing dd { font-size:18px; font-weight:500; letter-spacing:0; color:#aaa49c; }
+#balance-result .br-metric[data-metric="hold"] dd { min-height:52px; padding-top:12px; }
+
+#scene-result .rt-res-hero dt, #scene-result .rt-res-detail dt { font-size:12px; line-height:17px; }
+#scene-result .rt-res-hero { padding-bottom:8px; border-bottom:1px solid rgb(210 189 157 / 19%); }
+#scene-result .rt-res-hero dd, #scene-result .rt-res-detail dd { white-space:nowrap; }
+#scene-result .rt-res-detail { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#scene-result .rt-res-count { padding-bottom:2px; }
+#scene-result .rt-res-detail dd { margin-top:1px; }
+#scene-result .rt-res-assessment { display:flex; align-items:baseline; gap:8px; margin:8px 0 0; font-size:12px; color:#c7beae; }
+#scene-result .rt-res-assessment strong { color:#e4d9ca; overflow-wrap:anywhere; }
+#scene-result .rt-res-assessment + .rt-res-note { margin-top:2px; }
+#scene-result[data-project="agility"] :is(.rt-res-hero,.rt-res-detail) dd {
+  display:flex; align-items:baseline; gap:4px;
+}
+#scene-result[data-project="agility"] .rt-res-count dd { justify-content:flex-end; }
+#scene-result[data-project="agility"] :is(.rt-res-hero,.rt-res-detail) dd small { line-height:16px; margin-left:0; }
+#scene-result[data-project="agility"] .rt-res-detail { margin-top:8px; row-gap:4px; }
+#scene-result[data-project="agility"] .rt-res-assessment { margin-top:4px; line-height:16px; }
+#scene-result[data-project="agility"] .rt-res-note { line-height:14px; }
+
+/* Fixed logical canvas: the normal reading surface starts at its midpoint.
+   A content-sized surface grows upward only when the receipt needs more room. */
+#device #scene-result:not([data-project="oxygen"]):not([data-project="grip"]) .rs-data {
+  inset:320px 24px 56px; box-sizing:border-box;
+}
+#device #scene-result[data-project="shoulder"] .rs-data { bottom:118px; }
+#device #scene-result[data-project="grip"] .grip-result-copy,
+#device #balance-result .balance-result-data { top:320px; bottom:auto; }
+#device #scene-result[data-project="pushups"] .rs-data:has(.rs-push-summary) {
+  top:221px; bottom:56px; overflow:visible;
+}
+#device #scene-result:not([data-project="oxygen"]), #device #balance-result {
+  background:linear-gradient(180deg,transparent 208px,rgba(10,9,8,.26) 272px,
+    rgba(10,9,8,.82) 328px,rgba(9,8,7,.97) 400px,#090807 520px);
+}
+#device #scene-result[data-project=pushups]:has(.rs-push-summary) {
+  background:linear-gradient(180deg,rgba(9,8,7,.68),rgba(9,8,7,.14) 60px,transparent 100px,
+    transparent 176px,rgba(10,9,8,.18) 228px,rgba(10,9,8,.83) 276px,#090807 352px);
+}
+#scene-result :is(.eq-hero dd strong, .eq-reference dd strong, .grip-stat-value, .lung-volume:not(.missing) dd,
+    .lung-meta dd, .rt-res-hero dd, .rt-res-detail dd, .rs-sport-value strong, .rs-push-score, .rs-push-attempts,
+    .rs-shoulder td[data-motion]:not(.rs-shoulder-missing)), #balance-result .br-metric strong {
+  font-family:var(--result-face); font-weight:700; color:var(--result-ink); letter-spacing:-.04em;
+}
+#scene-result :is(.eq-hero dd small, .grip-stat-value small, .lung-volume small, .lung-meta small,
+    .rt-res-hero dd small, .rt-res-detail dd small, .rs-sport-value small:not(.rs-sport-stars), .rs-shoulder-unit,
+    .rs-push-rating small), #balance-result .br-metric dd > span {
+  font-family:ContinuityMi, sans-serif; font-weight:400; color:var(--result-unit); letter-spacing:0;
+}
+#scene-result :is(.eq-hero dt,.grip-stat-side,.lung-hero dt,.lung-meta dt,.rt-res-hero dt,.rt-res-detail dt,
+    .rs-sport-reading .rs-sport-label,.rs-shoulder thead th:not(:first-child)), #balance-result .br-metric dt {
+  color:var(--result-label); font-size:13px; line-height:18px;
+}
+#scene-result :is(.eq-grade strong,.lung-grade:not(.missing) dd,.grip-stat-rating,.rs-assessment-row .rated) {
+  color:var(--result-grade);
+}
+#scene-result :is(.rs-result-hero,.rt-res-hero,.eq-grade,.lung-hero,.rs-shoulder tbody tr),
+#balance-result .balance-result-data h2 { border-color:var(--result-rule); }
+#scene-result :is(.grip-result-title,.rs-data h1), #balance-result .balance-result-data h2 {
+  font:700 20px/26px ContinuityMi,sans-serif; color:var(--result-ink); letter-spacing:-.5px;
+}
+#scene-result .grip-result-stats { margin-top:12px; }
+#scene-result[data-project="bp"] .eq-hero { grid-template-columns:150px 150px; column-gap:12px; }
+#scene-result .rs-shoulder th:first-child { width:104px; }
+#scene-result .rs-shoulder th, #scene-result .rs-shoulder td { box-sizing:border-box; }
+#balance-result .balance-result-data dl { grid-template-columns:146px 146px; }
+#device #scene-result :is(.eq-hero dd strong,.grip-stat-value) { font-size:var(--pair-size,var(--result-primary)); }
+#scene-result .eq-hero small:has(.vital-direction) {position:relative}
+#device #scene-result .eq-hero .vital-direction{
+  position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 4px);
+  width:22px;height:24px;display:grid;place-items:center;padding:0;
+}
+#device .vital-direction img{width:8px;height:21px}
+#device .vital-direction[data-direction=up] img{transform:rotate(180deg)}
+#scene-result[data-project="oxygen"]:has(.eq-grade,.ox-legacy-zone) .rs-data {top:230px}
+#device :is(#scene-result,#balance-result) .result-run {
+  position:relative; font:inherit; color:inherit; letter-spacing:inherit; margin:0; padding:0;
+}
+#device #scene-result .result-note-number { font-family:var(--result-face); font-weight:700; }

@@ -1,0 +1,13 @@
+/* This matte belongs to the browser preview, outside the device viewport. */
+:root.web-preview {
+  background: #363a42 radial-gradient(ellipse at 50% 30%, #4b5058 0%, #3d424a 52%, #30343c 100%);
+}
+
+:root.web-preview body {
+  background: transparent;
+}
+
+.web-preview #device,
+.web-preview #app .device-viewport {
+  box-shadow: 0 2px 6px rgb(9 11 15 / 24%), 0 20px 56px rgb(9 11 15 / 38%);
+}

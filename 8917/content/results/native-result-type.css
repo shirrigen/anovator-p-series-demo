@@ -1,0 +1,18 @@
+@font-face {
+  font-family: ContinuityGood;
+  src: local("Good Times Bold"), local("GoodTimes-Bold");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Dense native reports share the result numerals while preserving regional anchors and status colors. */
+#app .device :is(.body-metric-value strong, .body-reading strong, .pose-reading-value) {
+  font-family: ContinuityGood, MiSans, sans-serif;
+  font-weight: 700;
+}
+
+#app .device .result-run {
+  all: unset;
+  position: relative;
+}
+

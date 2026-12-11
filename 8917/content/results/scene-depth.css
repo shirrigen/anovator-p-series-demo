@@ -1,0 +1,12 @@
+/* The scene and all foreground data are siblings. Apply the optical change
+   only to the rendered plate, including the held still on a standalone balance result. */
+:root { --result-scene-focus: brightness(.78) blur(.55px); }
+#device:is([data-phase="result"],[data-phase="balance-result"],[data-shoulder-handoff="result"]) > #subject,
+#device[data-scene-end]:has(#scene-result:not([hidden]),#balance-result:not([hidden])) > #subject,
+#balance-result .br-figure,
+.motion-stage[data-motion-test="balance"][data-motion-phase="result"] .br-figure {
+  filter: var(--result-scene-focus);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #device > #subject { transition: filter .38s cubic-bezier(.22,.68,.24,1); }
+}

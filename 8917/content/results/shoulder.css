@@ -1,0 +1,49 @@
+.rs-shoulder {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-variant-numeric: tabular-nums;
+}
+.rs-shoulder th, .rs-shoulder td {
+  text-align: right;
+  vertical-align: middle;
+}
+.rs-shoulder thead th {
+  padding: 0 0 9px;
+  color: #c0b9ac;
+  font-size: 12px;
+  font-weight: 500;
+}
+.rs-shoulder th:first-child { width: 35%; text-align: left; }
+.rs-shoulder thead th:first-child { color: transparent; }
+.rs-shoulder tbody tr { border-top: 1px solid rgb(211 202 182 / 17%); }
+.rs-shoulder tbody th {
+  color: #ddd8cf;
+  font-size: 14px;
+  font-weight: 500;
+}
+.rs-shoulder tbody td {
+  height: 49px;
+  padding: 0;
+  color: #f6f3eb;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -.045em;
+}
+.rs-shoulder-unit { font-size: .63em; line-height: 1; vertical-align: .32em; }
+.rs-shoulder.with-rating tbody td{height:37px;line-height:1.05}
+.rs-shoulder.with-rating .rs-assessment-row :is(th,td){height:24px;font-size:11px;font-weight:400;letter-spacing:0;color:#aaa49c;line-height:14px}
+.rs-shoulder.with-rating .rs-assessment-row .rated{color:#dcc49e}
+.rs-shoulder tbody td.rs-shoulder-missing {
+  color: #b3afa8;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+#device[data-shoulder-handoff] #camera-flow {visibility:visible;pointer-events:none;clip-path:inset(48px 0 0)}
+#device[data-shoulder-handoff="capture"] #camera-flow {clip-path:none}
+#device[data-shoulder-handoff] #subject {visibility:visible}
+#device:is([data-shoulder-handoff],[data-shoulder-settled]) #scene-result[data-project="shoulder"] :is(.rs-data,.project-status-bar){animation:none}
+.shoulder-transit {position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;font:400 14px/1.4 ContinuityMi,Arial,sans-serif}
+.shoulder-travelling-angle {position:absolute;font-weight:700;line-height:1;letter-spacing:-.035em;font-variant-numeric:tabular-nums}

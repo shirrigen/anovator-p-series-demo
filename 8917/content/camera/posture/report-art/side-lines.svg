@@ -1,0 +1,21 @@
+<svg width="360" height="610" viewBox="0 0 360 610" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="headLength">
+<path opacity="0.94" d="M207 169H215V218H208M215 191L225 161H232" stroke-width="2.68" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+</g>
+<g id="forwardHeadRisk">
+<path opacity="0.94" d="M102 178H133L173.407 175.869" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.88" d="M102 178H133L173.407 175.869" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<g id="kyphosisRisk">
+<path opacity="0.94" d="M103 250H132L170.489 232.107" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.54" d="M103 250H132L170.489 232.107" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<g id="pelvicRisk">
+<path opacity="0.94" d="M104 326H138L166.78 331.094" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.88" d="M104 326H138L166.78 331.094" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<g id="kneeHyperextensionRisk">
+<path opacity="0.94" d="M104 432H136L174.171 408.143" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.54" d="M104 432H136L174.171 408.143" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</svg>

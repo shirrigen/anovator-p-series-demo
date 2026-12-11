@@ -1,0 +1,28 @@
+.eq-capture.ox-instrument {
+  background:#050506; color:#f5f1ec;
+}
+.ox-instrument .ox-field {
+  position:absolute; left:0; right:0; top:102px;
+  height:284px; overflow:hidden; pointer-events:none; mix-blend-mode:screen;
+}
+.ox-instrument .ox-grain { width:100%; height:100%; display:block; }
+.ox-instrument .ox-focus { position:absolute; left:28px; right:24px; top:327px; }
+.ox-instrument .ox-focus :is(h2,p,dl,dd){ margin:0; }
+.ox-instrument .ox-pair { display:grid; grid-template-columns:1.14fr .86fr; column-gap:12px; }
+.ox-instrument .ox-pair dt { font-size:15px; line-height:22px; color:#e3ddd6; font-weight:600; white-space:nowrap; }
+.ox-instrument .ox-pair dd { display:flex; align-items:baseline; gap:6px; font-variant-numeric:tabular-nums; }
+.ox-instrument .ox-pair strong { font:700 38px/1.1 ContinuityGood,ContinuityMi,sans-serif;letter-spacing:-.035em; }
+.ox-instrument .ox-pair small { color:#cac3ba; font-size:14px; }
+.ox-instrument .eq-readings:not(:empty) { margin:0; }
+.ox-instrument .ox-wait { font-size:26px; letter-spacing:-.035em; line-height:1.15; }
+.ox-instrument .ox-hint { position:absolute; top:85px; width:100%; font-size:14px; line-height:20px; color:#cfc7bf; }
+.ox-instrument .ox-pair,.ox-instrument .ox-wait {
+  position:absolute; inset:0 0 auto; transition:opacity .22s ease;
+}
+.ox-instrument[data-readout="wait"] .ox-pair,.ox-instrument[data-readout="pair"] .ox-wait {
+  opacity:0; visibility:hidden;
+}
+.ox-instrument[data-readout="wait"] .ox-hint { top:44px; }
+.ox-instrument[data-step="complete"] .ox-hint { color:#f3eee8; font-weight:600; }
+.ox-instrument .ox-metric[aria-hidden="true"] { visibility:hidden; }
+@media(prefers-reduced-motion:reduce){.ox-instrument .ox-pair,.ox-instrument .ox-wait{transition:none;}}

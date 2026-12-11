@@ -1,0 +1,22 @@
+<svg width="360" height="610" viewBox="0 0 360 610" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="waist">
+<path opacity="0.94" d="M154 292C154 293.591 156.739 295.117 161.615 296.243C166.491 297.368 173.104 298 180 298C186.896 298 193.509 297.368 198.385 296.243C203.261 295.117 206 293.591 206 292L219 301H232" stroke-width="2.68" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.89" d="M154 292C154 293.591 156.739 295.117 161.615 296.243C166.491 297.368 173.104 298 180 298C186.896 298 193.509 297.368 198.385 296.243C203.261 295.117 206 293.591 206 292L219 301H232" stroke-width="1.04" stroke-linecap="round" stroke-linejoin="round" stroke="#DDE2E0"/>
+</g>
+<g id="headTiltRisk">
+<path opacity="0.94" d="M103 178H136L176.01 175.516" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.88" d="M103 178H136L176.01 175.516" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<g id="unevenShouldersRisk">
+<path opacity="0.94" d="M104 250H132L149.808 232.192" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.54" d="M104 250H132L149.808 232.192" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<g id="lateralSpinalRisk">
+<path opacity="0.94" d="M104 339H122L134 279H157L177.686 289.497" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.54" d="M104 339H122L134 279H157L177.686 289.497" stroke-width="0.8" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+<g id="oLegRisk">
+<path opacity="0.94" d="M104 419H137L159.642 410.355" stroke-width="2.45" stroke-linecap="round" stroke-linejoin="round" stroke="#090B0C"/>
+<path opacity="0.88" d="M104 419H137L159.642 410.355" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/>
+</g>
+</svg>

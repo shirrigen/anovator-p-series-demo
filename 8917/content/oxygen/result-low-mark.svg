@@ -1,0 +1,18 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="8" height="21" viewBox="0 0 8 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 1">
+<path id="Rectangle 1" d="M0 2C0 1.44772 0.447715 1 1 1H7C7.55228 1 8 1.44772 8 2V16.5858C8 16.851 7.89464 17.1054 7.70711 17.2929L4.70711 20.2929C4.31658 20.6834 3.68342 20.6834 3.29289 20.2929L0.292893 17.2929C0.105357 17.1054 0 16.851 0 16.5858V2Z" fill="url(#paint0_linear_0_15)"/>
+<path id="Rectangle 2" d="M0 1C0 0.447715 0.447715 0 1 0H7C7.55228 0 8 0.447715 8 1V11.5858C8 11.851 7.89464 12.1054 7.70711 12.2929L4.70711 15.2929C4.31658 15.6834 3.68342 15.6834 3.29289 15.2929L0.292893 12.2929C0.105357 12.1054 0 11.851 0 11.5858V1Z" fill="url(#paint1_linear_0_15)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_15" x1="4" y1="1" x2="4" y2="21" gradientUnits="userSpaceOnUse">
+<stop stop-color="#0D0C0B" stop-opacity="0"/>
+<stop offset="0.721875" stop-color="#FF631F"/>
+<stop offset="0.899038" stop-color="#FFC47B"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_15" x1="4" y1="0" x2="4" y2="16" gradientUnits="userSpaceOnUse">
+<stop offset="0.158654" stop-color="#0D0C0B" stop-opacity="0"/>
+<stop offset="0.649038" stop-color="#FF631F"/>
+<stop offset="0.899038" stop-color="#FFC47B"/>
+</linearGradient>
+</defs>
+</svg>

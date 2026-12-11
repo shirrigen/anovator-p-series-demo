@@ -1,0 +1,21 @@
+.mc-panel{position:absolute;inset:0;z-index:4;isolation:isolate;color:#f7f4ee;font:400 14px/1.4 ContinuityMi,Arial,sans-serif;animation:mc-arrive 300ms ease both}
+.mc-panel button{color:inherit;font:inherit;cursor:pointer}.mc-panel [hidden]{display:none!important}
+.mc-prepare,.mc-complete{background:linear-gradient(180deg,transparent 25%,rgba(13,12,11,.06) 48%,rgba(12,11,10,.94) 65%,#0b0a09 90%)}
+.mc-panel .mc-focus{position:absolute;inset:auto 24px 67px;display:flex;flex-direction:column;gap:7px}
+.mc-label,.mc-instruction,.mc-note,.mc-title{margin:0}
+.mc-label{font-size:11px;color:#c0af98}.mc-title{font-size:25px;line-height:1.12;font-weight:700;letter-spacing:-.035em}
+.mc-instruction{font-size:14px;line-height:1.43;max-width:307px;color:#f0ece6}
+.mc-note{font-size:12px;line-height:1.4;color:#bcb5ad}
+.mc-sides button{background:none;border:0;border-bottom:1px solid #a99882;padding:3px 5px}
+.mc-sides{display:flex;gap:12px;margin:0}.mc-sides button{font-size:12px;color:#bfb7ab;border-color:transparent}
+.mc-sides button[aria-pressed=true]{color:#fff;border-color:#ec457c}
+.mc-footer{position:absolute;left:0;bottom:0;width:100%;height:52px;background:url('/anovator-p-series-demo/8917/home/assets/nav-light.svg') center bottom/360px 48px no-repeat,url('/anovator-p-series-demo/8917/home/assets/nav-arc.svg') center top/360px 52px no-repeat;clip-path:circle(481px at 180px 481px)}
+.mc-footer .mc-start{width:100%;height:100%;border:0;background:none;font-size:14px;font-weight:700}.mc-start:disabled{color:#847c73;cursor:default}
+.mc-equipment-body{position:absolute;inset:0}.mc-reaction-body{position:absolute;inset:51px 0 18px}.mc-capture{background:#0b0a09}
+#device[data-measure-camera] #subject{visibility:visible}
+#device[data-scene-end] .mc-panel{visibility:hidden}
+.mc-complete .mc-focus{bottom:96px}.mc-check{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;color:#14110d;background:#d6c3a4}
+.mc-leave{pointer-events:none;animation:mc-exit 230ms ease both}
+#device:is([data-phase=measure-prep],[data-phase=measure-active],[data-phase=measure-complete]) #task-arc{visibility:hidden}
+#scene-result:is([data-project=bp],[data-project=oxygen],[data-project=grip],[data-project=agility]) .rs-primary{display:none}
+@keyframes mc-arrive{from{opacity:0}to{opacity:1}}@keyframes mc-exit{from{opacity:1}to{opacity:0}}

@@ -1,0 +1,62 @@
+/* One text treatment inside the appropriate result row, side or field.
+   Colour reinforces the source wording; it never stands in for the label. */
+#device .ui-rating {
+  --rating-colour:#d4c8b7;
+  display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:0 6px;
+  min-width:0; max-width:100%; margin:0; font:600 13px/16px ContinuityMi,sans-serif;
+  color:var(--rating-colour); text-align:left; vertical-align:baseline;
+}
+#device .ui-rating[data-rating-tone=steady] {--rating-colour:#9ed8bb}
+#device .ui-rating[data-rating-tone=attention] {--rating-colour:#ecc889}
+#device .ui-rating[data-rating-tone=alert] {--rating-colour:#f4ac94}
+#device .ui-rating[data-rating-tone=below] {--rating-colour:#afc8ed}
+#device .ui-rating .ui-rating-key { color:#c6c1b8;font:400 11px/16px ContinuityMi,sans-serif }
+#device .ui-rating .ui-rating-value { color:var(--rating-colour); font:inherit; overflow-wrap:anywhere; min-width:0 }
+#device .ch-ratings {display:grid;gap:2px;margin-top:6px;max-width:133px}
+#device .ch-ratings:empty {display:none}
+#device .ch-scoped-rating {display:flex;align-items:center;gap:5px;width:max-content;max-width:100%;font:500 11px/16px ContinuityMi,sans-serif;color:#d5cabb}
+#device .ch-rated-start {white-space:nowrap}
+#device .ch-report-mark {
+  --mark:#d4c8b7;position:relative;display:inline-flex;align-items:center;justify-content:center;
+  vertical-align:middle;gap:1px;padding:0;margin:0;border:0;background:none;color:var(--mark);
+  min-width:12px;min-height:16px;line-height:0;pointer-events:auto;cursor:help;
+}
+#device .ch-report-mark[data-rating-tone=steady] {--mark:#9ed8bb}
+#device .ch-report-mark[data-rating-tone=attention] {--mark:#ecc889}
+#device .ch-report-mark[data-rating-tone=alert] {--mark:#f4ac94}
+#device .ch-report-mark[data-rating-tone=below] {--mark:#afc8ed}
+#device .ch-report-mark svg {width:14px;height:14px;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;fill:none;filter:drop-shadow(0 1px 1px #171510)}
+#device .ch-report-mark[data-symbol=star] {--mark:#ddb989}
+#device .ch-report-mark[data-symbol=star] svg {width:12px;height:12px;fill:currentColor;stroke:none}
+#device .ch-report-mark::before {position:absolute;inset:-4px;content:""}
+#device .ch-report-mark:focus-visible {outline:1px solid var(--mark);outline-offset:2px}
+#device .ch-report-mark:is([aria-expanded=true],:focus-visible)::after {
+  z-index:8;content:attr(data-grade);position:absolute;inset:auto auto calc(100% + 4px) 0;width:max-content;max-width:140px;
+  padding:4px 7px;border-radius:3px;background:#252420;color:#fbf7f0;text-shadow:none;white-space:normal;
+  text-align:left;overflow-wrap:anywhere;font:500 11px/14px ContinuityMi,sans-serif;letter-spacing:0;
+}
+#device .ch-field .ch-report-mark {align-self:center;flex:none;top:-2px;margin-right:1px}
+#device .ch-field .ch-report-mark::after {right:0;left:auto}
+#device .ch-rated-start .ch-report-mark {margin-right:5px;vertical-align:1px}
+#device .balance-result-data > .ui-rating {margin-top:14px}
+#device .eq-grade > .ui-rating {width:100%;justify-content:space-between}
+#device .eq-grade > .ui-rating .ui-rating-value {max-width:184px}
+#device .eq-result .eq-grade {
+  padding:6px 0 8px;margin:0; border-top:0;
+}
+#device .eq-result:has(.eq-grade) .eq-hero {padding-bottom:0}
+#device .eq-result .eq-grade .ui-rating {align-items:center;justify-content:flex-start;gap:8px}
+#device .eq-result .eq-grade .ui-rating-key {font:500 12px/18px ContinuityMi,sans-serif;color:#d4cdc2}
+#device .eq-result .eq-grade .ui-rating-value {
+  display:inline-flex;gap:4px;align-items:center;padding:1px 7px;border-radius:3px;
+  background:color-mix(in srgb,currentColor 13%,#11100f);font:650 14px/20px ContinuityMi,sans-serif
+}
+#device .eq-result .eq-grade .ui-rating-value .result-run {min-width:0;flex-shrink:1;white-space:normal;overflow-wrap:anywhere}
+#device .eq-result .eq-grade svg {width:13px;height:13px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#device .rs-sport-label > .ui-rating {margin-left:6px;font-size:11px}
+#device .rs-push-rating .ui-rating {margin-left:5px}
+#device .grip-stat-rating .ui-rating {display:flex}
+#device .lung-grade {align-self:end}
+#device .lung-grade dd {margin-top:3px;line-height:18px}
+#device .rt-res-assessment .ui-rating {align-items:baseline}
+

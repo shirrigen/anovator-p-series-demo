@@ -1,0 +1,15 @@
+.measurement-finish { position:absolute; inset:0; z-index:120; pointer-events:none; overflow:hidden; isolation:isolate; }
+.measurement-finish[hidden] { display:none; }
+.measurement-finish > div { position:absolute; inset:0; opacity:0; }
+.finish-bloom {
+  background:
+    radial-gradient(ellipse 60% 22% at 23% 104%, rgb(255 225 163 / .90), rgb(234 158 66 / .42) 37%, transparent 78%),
+    radial-gradient(ellipse 10% 42% at -1% 73%, rgb(248 194 119 / .62), rgb(192 115 56 / .14) 65%, transparent),
+    radial-gradient(ellipse 9% 31% at 101% 27%, rgb(255 222 169 / .68), rgb(205 142 76 / .20) 47%, transparent),
+    radial-gradient(ellipse 56% 6% at 75% -1%, rgb(255 225 178 / .50), transparent);
+}
+.finish-rim {
+  box-shadow:inset 0 0 0 1px rgb(255 227 182 / .55),inset 0 -2px 9px rgb(245 181 89 / .56),inset 0 0 22px rgb(223 154 77 / .20);
+  mask-image:linear-gradient(122deg,#000 2%,rgb(0 0 0 / .40) 35%,#000 77%);
+}
+.finish-announcement { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

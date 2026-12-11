@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111215">
+  <title>体围体态 AR · 站位与扫描</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="floor-ring.js"></script>
+  <script defer src="review.js"></script>
+  <script defer src="device.js"></script>
+</head>
+<body>
+  <main class="review">
+    <section class="screen" aria-label="360×640 体围体态 AR 设备画面">
+      <img id="room" class="room" src="assets/room.png" alt="">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <header class="device-nav" lang="en">
+        <button id="home" type="button" aria-label="Return to positioning"><img src="assets/home-icon.svg" alt=""></button>
+        <span>Body dimensions &amp; posture</span>
+        <button id="end" type="button" aria-label="End simulation"><img src="assets/end-icon.svg" alt=""></button>
+      </header>
+      <div class="device-copy" lang="en">
+        <h2 id="instruction">Step onto the marker</h2>
+        <p id="detail">Face the camera with your arms relaxed.</p>
+      </div>
+      <div id="capture-strip" class="capture-strip" lang="en" aria-label="Capture progress"></div>
+    </section>
+    <section class="controls" aria-labelledby="review-title">
+      <h1 id="review-title">体围体态 AR<br>站位与扫描</h1>
+      <div id="guide-options" class="guide-options" role="group" aria-label="站位指引方案" hidden>
+        <button type="button" data-guide="arc" aria-pressed="true">入口亮弧</button>
+        <button type="button" data-guide="feet" aria-pressed="false">脚下对准</button>
+        <button type="button" data-guide="pointer" aria-pressed="false">贴地光标</button>
+      </div>
+      <div class="position-control" id="positions" role="group" aria-label="模拟取景位置">
+        <button type="button" data-position="empty" aria-pressed="true">空场</button>
+        <button type="button" data-position="left" aria-pressed="false">偏左</button>
+        <button type="button" data-position="right" aria-pressed="false">偏右</button>
+        <button type="button" data-position="near" aria-pressed="false">偏近</button>
+        <button type="button" data-position="far" aria-pressed="false">偏远</button>
+      </div>
+      <p class="position-note">可点击取景器地面，模拟不同的脚下位置。</p>
+      <div class="transport">
+        <button id="start" type="button" class="primary">走入圆心</button>
+        <button id="play" type="button" disabled>播放</button>
+      </div>
+      <div class="progress">
+        <span id="status" role="status">等待入位</span>
+        <output id="clock" for="timeline" aria-live="off">0.00 / 8.96 s</output>
+        <input id="timeline" type="range" min="0" max="8.96" step="0.01" value="0" aria-label="当前视角的播放进度">
+      </div>
+      <div class="beats" role="group" aria-label="关键时刻">
+        <button type="button" data-beat="gather">站稳</button>
+        <button type="button" data-beat="count">倒数</button>
+        <button type="button" data-beat="rise">上扫</button>
+        <button type="button" data-beat="return">回扫</button>
+      </div>
+      <div class="views" id="views" role="group" aria-label="采集视角">
+        <button type="button" data-view="0" aria-pressed="true">正面</button>
+        <button type="button" data-view="1" aria-pressed="false">左侧</button>
+        <button type="button" data-view="2" aria-pressed="false">背面</button>
+        <button type="button" data-view="3" aria-pressed="false">右侧</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

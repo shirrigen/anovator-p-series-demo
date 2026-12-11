@@ -1,0 +1,75 @@
+/* P-1128 / 298:3289. Apply to the two native, tap-to-start motion preparations. */
+#app .device:has(.motion-stage[data-motion-phase="ready"]:is([data-motion-test="pushups"], [data-motion-test="jump"])) {
+  & .gn-project-navigation { display: none; }
+
+  & .gn-task-native:has([data-action="start-measure"]) {
+    background: url("/anovator-p-series-demo/8917/home/assets/nav-light.svg") center bottom / 360px 48px no-repeat,
+                url("/anovator-p-series-demo/8917/home/assets/nav-arc.svg") center top / 360px 52px no-repeat;
+    clip-path: circle(481px at 180px 481px);
+  }
+  & .gn-task-native .task-actions:has([data-action="start-measure"]) {
+    inset: 0;
+    display: flex;
+    width: 360px;
+    height: 52px;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+  }
+  & .gn-task-native .task-actions:has([data-action="start-measure"]):has([data-action="skip"])::after {
+    content: "";
+    position: absolute;
+    inset: 8px auto auto 180px;
+    width: 1px;
+    height: 36px;
+    background: #bebfc440;
+    pointer-events: none;
+  }
+  & .gn-task-native .task-actions > button:is([data-action="start-measure"], [data-action="skip"]) {
+    position: static;
+    display: flex;
+    flex: 1 1 0;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+    height: 52px;
+    min-height: 52px !important;
+    max-height: none;
+    padding: 0 16px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    touch-action: manipulation;
+  }
+  & .gn-task-native .task-actions:has([data-action="skip"]) > button {
+    flex-basis: 50%;
+  }
+  & .gn-task-native .task-actions > button[data-action="skip"] {
+    justify-content: flex-end;
+    text-align: right;
+    color: #bebbc1;
+  }
+  & .gn-task-native .task-actions:has([data-action="skip"]) > [data-action="start-measure"] {
+    justify-content: flex-start;
+    padding-left: 17px;
+  }
+  & .gn-task-native .task-actions > [data-action="start-measure"] .gn-action-visual {
+    width: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: #f1eae0;
+    font: inherit;
+  }
+  & .gn-task-native [data-action="skip"] .gn-utility { display: none; }
+  & .gn-task-native button:focus-visible { outline: none; }
+  & .gn-task-native button:focus-visible > span:last-child {
+    outline: 1px solid #d2b48c;
+    outline-offset: 5px;
+  }
+}

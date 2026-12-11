@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Body composition · Position guide</title>
+  <link rel="stylesheet" href="body.css">
+  <script src="body.js" defer></script>
+</head>
+<body>
+  <main id="screen" data-index="0">
+    <header>
+      <button type="button" id="home" aria-label="Back to overview"><img src="art/home.svg" width="16" height="16" alt=""></button>
+      <p>Body composition</p>
+      <button type="button" id="skip" aria-label="Skip body composition"><img src="art/skip.svg" width="16" height="16" alt=""></button>
+    </header>
+    <h1>Get into position.</h1>
+    <div class="stance">
+      <img width="123" height="184" class="overall" src="art/gold-male-standing.png" alt="Gold mannequin standing on all four foot contacts with both handles in hand.">
+      <div class="conditions">
+        <section><h2>Hold both handles</h2><p>Thumbs on round pads.<br>4 fingers on long pads.</p></section>
+        <h2>Arms off your body</h2>
+        <h2>Heels and forefeet<br>on all four contacts</h2>
+      </div>
+    </div>
+    <section class="guide" aria-label="Position guide" aria-roledescription="carousel">
+      <p class="count" id="count">Guide 1 / 4</p>
+      <h2 id="cue">Thumbs on<br>round pads.</h2>
+      <div class="detail"><img id="art" width="195" height="139" src="/anovator-p-series-demo/8917/device/assets/body-ui/guide-thumb.png" alt=""></div>
+      <div class="track" aria-hidden="true"><i></i></div>
+      <nav class="steps" aria-label="Choose a position guide">
+        <button type="button" aria-label="Guide 1, thumbs on round pads" aria-current="step"></button>
+        <button type="button" aria-label="Guide 2, four fingers on long pads"></button>
+        <button type="button" aria-label="Guide 3, arms off your body"></button>
+        <button type="button" aria-label="Guide 4, feet flat"></button>
+      </nav>
+    </section>
+    <footer aria-label="Measurement actions">
+      <button type="button" id="exit"><span>Exit</span></button>
+      <button type="button" id="start"><span>Start</span></button>
+    </footer>
+  </main>
+</body>
+</html>

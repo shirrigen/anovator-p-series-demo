@@ -1,0 +1,51 @@
+#scene-result[data-project=lung] .rs-data{inset:353px 24px 56px;color:#f1efeb}
+#scene-result[data-project=lung] .rs-primary{display:none}
+#scene-result[data-project=lung]:focus{outline:none}
+#overview [data-overview=lung] .ch-field:nth-child(2) .ch-digits{font:700 19px/1.12 ContinuityMi,"MiSans Index",sans-serif;letter-spacing:-.03em;text-transform:none}
+.lung-hero,.lung-meta{display:flex;justify-content:space-between;align-items:end;margin:0}
+.lung-hero{padding-bottom:13px;border-bottom:1px solid rgb(210 189 157 / 20%)}
+.lung-hero dt,.lung-meta dt,.lung-trace figcaption{color:#d0cbc2;font-size:12px;line-height:17px}
+.lung-hero dd,.lung-meta dd{margin:2px 0 0;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.08}
+.lung-volume dd{font-size:47px;letter-spacing:-.055em}
+.lung-volume small,.lung-meta small{margin-left:5px;color:#c6bbab;font-size:15px;font-weight:400;letter-spacing:0}
+.lung-grade{text-align:right;max-width:130px;padding-bottom:3px}
+.lung-grade dd{font-size:25px;letter-spacing:-.037em;color:#ecd5ae;overflow-wrap:anywhere}
+.lung-grade.missing dd{color:#a9a59e;font-size:19px}
+.lung-meta{margin-top:11px}
+.lung-meta dd{font-size:21px;letter-spacing:-.02em}.lung-meta small{font-size:12px}
+.lung-meta>div+div{text-align:right}
+.lung-trace{margin:13px 0 0}.lung-trace svg{display:block;width:100%;height:35px;margin-top:3px;overflow:visible}
+.lung-guide{stroke:#514a42;stroke-width:.7;fill:none}.lung-line{stroke:#d9b98c;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.lung-trace circle{fill:#f0ddbc}.lung-axis{display:flex;justify-content:space-between;color:#a59e94;font-size:10px}
+#scene-result[data-project=lung]:not(:has(.lung-trace)) .rs-data{top:386px}
+.lung-capture{position:absolute;inset:0;z-index:4;overflow:hidden}
+.lung-capture-ground{position:absolute;inset:0;background:#000;pointer-events:none}
+.lung-capture[data-mount=loading]{visibility:hidden;opacity:0;pointer-events:none}
+.lung-capture iframe{position:relative;display:block;width:100%;height:100%;border:0;background:transparent}
+#device[data-lung-handoff=result] #scene-result[data-project=lung] :is(.project-status-bar,.rs-data,.rs-footer){animation:none}
+.lung-preparation{position:absolute;inset:0;z-index:4;isolation:isolate;outline:0;color:#f1eee9;
+  --guide-shade:linear-gradient(180deg,rgba(10,9,8,.12),transparent 13%,transparent 47%,rgba(10,9,8,.67) 57%,#0a0908 65%,#090909 100%);
+  background:var(--guide-shade);
+  font:400 14px/1.4 ContinuityMi,"MiSans Index",sans-serif}
+.lung-preparation[data-camera=unavailable]::before{content:"";position:absolute;inset:0;z-index:-1;
+  background:var(--guide-shade),url("./preparation-pose.webp") center / cover no-repeat}
+.lung-preparation[hidden],#device[data-phase="lung-prep"] #task-arc{display:none}
+.lung-prep-copy{position:absolute;inset:auto 24px 139px}
+.lung-prep-copy h1{margin:0;color:#f4f1eb;font-size:24px;line-height:1.14;letter-spacing:-.04em}
+.lung-prep-copy p{margin:4px 0 0;font-size:14px;line-height:1.45;color:#e2ddd5;max-width:305px}
+.lung-prep-copy h2{margin:17px 0 0;font-size:12px;line-height:1.3;font-weight:600;color:#cbb795}
+.lung-prep-copy .lung-prep-hold{color:#d0c9bd}
+.lung-device-row{position:absolute;inset:auto 24px 67px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lung-connection-settings{font:400 12px/16px ContinuityMi,MiSans,sans-serif;color:#bdb4a6;background:transparent;border:0;min-height:26px;padding:0 4px;cursor:pointer}
+.lung-connection-settings[hidden]{display:none}
+.lung-preparation .rs-capture-footer button{font:400 13px/1 ContinuityMi,"MiSans Index",sans-serif;cursor:pointer}
+.lung-preparation .rs-capture-footer button:disabled{opacity:.45;cursor:default}
+.lung-preparation[data-unified] .rs-capture-footer::after{display:none}
+.lung-preparation[data-unified] .rs-capture-footer{grid-template-columns:1fr;justify-content:center}
+.lung-preparation[data-unified] .rs-capture-footer button{flex:1;text-align:center;padding:0}
+@media(prefers-reduced-motion:no-preference){
+  .lung-preparation .project-status-bar{animation:rs-in .2s both}
+  .lung-prep-copy{animation:rs-rise .36s .12s both}
+  .lung-device-row,.lung-preparation footer{animation:rs-in .26s .21s both}
+  .lung-preparation[data-camera=unavailable] :is(.project-status-bar,.lung-prep-copy,.lung-device-row,footer){animation:none}
+}

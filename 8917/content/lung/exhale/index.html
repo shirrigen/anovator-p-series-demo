@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>肺活量 · 吹气动效 | ANOVATOR</title>
+  <link rel="icon" href="data:,">
+  <script>if(window.parent!==window && new URLSearchParams(location.search).has('device')) document.documentElement.classList.add('embedded');</script>
+  <link rel="stylesheet" href="screen.css?v=lung-handoff-2">
+  <script defer src="../vendor/three.offline.js"></script>
+  <script defer src="../geometry-controls.js"></script>
+  <script defer src="../motion.js"></script>
+  <script defer src="../gold-scene.js?v=pearl-coverage-2"></script>
+  <script type="module" src="review.mjs?v=lung-handoff-2"></script>
+</head>
+<body>
+  <main class="layout">
+    <div class="viewport" id="viewport">
+      <section id="device" class="device" lang="en" aria-label="Lung capacity measurement">
+        <canvas id="membrane" aria-hidden="true"></canvas>
+        <header class="device-top">
+          <button type="button" id="home" aria-label="Return to waiting" title="Return to waiting"><img src="../ui/home-empty.svg" width="16" height="16" alt=""></button>
+          <span id="screen-title">Measurement</span>
+          <button id="end-session" hidden aria-label="End session" title="End session"><img src="../ui/arrow-next.svg" width="16" height="16" alt=""></button>
+        </header>
+        <h2>Lung capacity</h2>
+        <p id="guidance" class="guidance">Breathe in fully, then blow steadily.</p>
+        <div class="readout" id="readout">
+          <span id="quantity" hidden>Exhaled volume</span>
+          <span id="message">Ready</span>
+          <span class="number" id="number" hidden></span>
+          <span id="unit" hidden>mL</span>
+        </div>
+        <div class="status">
+          <i id="signal" aria-hidden="true"></i>
+          <span id="state">Waiting for breath</span>
+          <span id="elapsed" hidden></span>
+        </div>
+        <p id="announcement" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        <div class="device-bottom" id="device-bottom" hidden>
+          <button type="button" id="device-action">Start</button>
+        </div>
+      </section>
+    </div>
+    <aside class="review" aria-label="动效评审">
+      <h1>肺活量<span>吹气动效</span></h1>
+      <div class="control">
+        <label for="example">模拟呼气</label>
+        <select id="example"></select>
+      </div>
+      <div class="scrub">
+        <div class="time-label"><label for="timeline">呼气时间</label><button id="slow" type="button" aria-pressed="false" title="半速回放样例">半速回放</button></div>
+        <output id="position" for="timeline"></output>
+        <input id="timeline" aria-label="查看样例呼气时间点" type="range" min="0" max="6" step=".01" value="0">
+      </div>
+      <div class="actions">
+        <button type="button" id="play">播放</button>
+        <button type="button" id="replay">从头重播</button>
+      </div>
+      <button type="button" id="hold" aria-pressed="false">按住模拟吹气</button>
+      <nav class="flow-links" aria-label="肺活量同场结果"><a href="/anovator-p-series-demo/8917/?variant=motion&amp;results=scene&amp;project=lung&amp;lungReview=old-p-09" target="_blank" rel="noopener">查看 8916 肺活量结果 ↗</a><a href="/anovator-p-series-demo/8917/?variant=motion&amp;results=scene&amp;overview=lung&amp;session=empty" target="_blank" rel="noopener">从未测首页进入 ↗</a></nav>
+      <fieldset class="materials">
+        <legend>曲面材质</legend>
+        <label><input type="radio" name="material" value="balance-magenta" checked><i class="rose"></i>洋红</label>
+        <label><input type="radio" name="material" value="gold"><i class="gold"></i>香槟金</label>
+      </fieldset>
+      <details>
+        <summary>查看容量与动效规则</summary>
+        <p>参考仪器量程为 100–9,999 mL，分度值 1 mL。当前产品资料尚待补充这款外设的实际量程和结束信号。<a href="https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=6A2DFEABC38EC1547F42602CCBE8DC0A" target="_blank" rel="noreferrer">国民体质器材标准</a> · <a href="https://jyt.gxzf.gov.cn/zfxxgk/fdzdgknr/tzgg_58179/P020210115663465803336.pdf#page=16" target="_blank" rel="noreferrer">肺活量仪量程条目</a></p>
+        <p>累计呼出量决定主气泡体积。等量气体对应等量体积变化。360 px 宽屏上，等效直径从等待的 136 px，经量程下限的 151 px，增长到上限的 282 px。</p>
+        <p>吹气时，稀疏的小气泡从四周沿弧线汇入。气流强时来得更密，放缓后间隔拉长。接触处的膜面牵起、连成细颈、再回落。读数跟随采集，停吹时在途气泡完成融合。两条 3,500 mL 样例的结束大小相同。</p>
+        <p>下限前先反馈来气。结束时低于下限或超过上限，显示相应状态并可重试。量程用于显示设计，健康评价与采集质量需要另外的依据。</p>
+      </details>
+      <p id="problem" role="alert" hidden></p>
+    </aside>
+  </main>
+</body>
+</html>

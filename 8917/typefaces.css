@@ -1,0 +1,24 @@
+/* MiSans 2.000, Copyright (c) 2020–2021 Beijing Xiaomi Mobile Software Co., Ltd.
+   This preview uses MiSans. The MiSans agreement accompanies the typefaces.
+   The Good Times Bold face is provided by the viewer's own installation. */
+@font-face {
+  font-family: "MiSans Index";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("typefaces/misans-regular.woff2") format("woff2"), local("MiSans Regular"), local("MiSans-Regular");
+}
+@font-face {
+  font-family: "MiSans Index";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("typefaces/misans-bold.woff2") format("woff2"), local("MiSans Bold"), local("MiSans-Bold");
+}
+@font-face {
+  font-family: "Good Times Index";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local("Good Times Bold"), local("GoodTimes-Bold");
+}

@@ -1,0 +1,343 @@
+.device.home-deck-screen {
+  position: relative;
+  isolation: isolate;
+  background: #121418;
+}
+.home-deck-screen .deck-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: #121418;
+}
+.deck-camera {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  aspect-ratio: 360 / 503;
+  transform: translateX(-50%);
+  mix-blend-mode: screen;
+  opacity: .32;
+  filter: blur(2px);
+}
+.deck-camera > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.deck-camera.hub-camera-ready > img { visibility: hidden; }
+.device.home-deck-screen .hub-main,
+.device.home-deck-screen .deck-stage {
+  background: transparent;
+}
+.device.home-deck-screen .deck-stage { height: 640px; }
+.deck-stack {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+.deck-stack:focus-visible { outline: 1px solid #a3a1a7; outline-offset: -2px; }
+.deck-card {
+  --deck-tone: #3c4b4d;
+  --deck-ink: #eef3ef;
+  --deck-secondary: #cfdbd5;
+  --deck-icon-tone: brightness(0) invert(1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 214px;
+  height: 132px;
+  border-radius: 7px;
+  color: var(--deck-ink);
+  background: var(--deck-tone);
+  box-shadow: 0 12px 24px #0006, 0 2px 5px #0007;
+  opacity: 0;
+  transform-origin: center;
+}
+.deck-card[data-deck-card="body"] {
+  --deck-tone: #e3dcd1;
+  --deck-ink: #272326;
+  --deck-secondary: #4b4342;
+  --deck-icon-tone: none;
+}
+.deck-card[data-deck-card="bp"] {
+  --deck-tone: #79334f;
+  --deck-ink: #ffedf3;
+  --deck-secondary: #f4d7e1;
+  --deck-icon-tone: brightness(0) invert(1);
+}
+.deck-card[data-deck-card="oxygen"] {
+  --deck-tone: #285960;
+  --deck-ink: #edf8f7;
+  --deck-secondary: #c7e3df;
+  --deck-icon-tone: brightness(0) invert(1);
+}
+.deck-card[data-deck-card="posture"] {
+  --deck-tone: #bac4dc;
+  --deck-ink: #1c2741;
+  --deck-secondary: #33425d;
+  --deck-icon-tone: none;
+}
+.deck-card[data-deck-card="shoulder"] {
+  --deck-tone: #845033;
+  --deck-ink: #fff3e7;
+  --deck-secondary: #f3d8c4;
+  --deck-icon-tone: brightness(0) invert(1);
+}
+.deck-card[data-deck-card="lung"] {
+  --deck-tone: #b8c8b6;
+  --deck-ink: #1f2e21;
+  --deck-secondary: #34483a;
+  --deck-icon-tone: none;
+}
+.deck-card[data-deck-card="grip"] {
+  --deck-tone: #514366;
+  --deck-ink: #f7efff;
+  --deck-secondary: #e0d4eb;
+  --deck-icon-tone: brightness(0) invert(1);
+}
+.deck-card[data-deck-card="vision"] {
+  --deck-tone: #d2b689;
+  --deck-ink: #33271a;
+  --deck-secondary: #504135;
+  --deck-icon-tone: none;
+}
+.deck-card[data-deck-card="color"] {
+  --deck-tone: #d6a5b2;
+  --deck-ink: #39242d;
+  --deck-secondary: #513244;
+  --deck-icon-tone: none;
+}
+.deck-card[data-deck-card="astigmatism"] {
+  --deck-tone: #314a65;
+  --deck-ink: #eef6fc;
+  --deck-secondary: #cfdfef;
+  --deck-icon-tone: brightness(0) invert(1);
+}
+.deck-stack.is-mounted .deck-card {
+  transition: transform 540ms cubic-bezier(.22,.76,.22,1), opacity 280ms;
+}
+.deck-stack.is-dragging .deck-card { transition: none; }
+.deck-card.is-outside { pointer-events: none; }
+.deck-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 1px solid #fff4;
+  border-radius: inherit;
+}
+.deck-icon {
+  position: absolute;
+  top: 8px;
+  right: 11px;
+  width: 25px;
+  height: 25px;
+  filter: var(--deck-icon-tone, none);
+}
+.device .deck-face h2 {
+  position: absolute;
+  top: 10px;
+  left: 11px;
+  width: 164px;
+  margin: 0;
+  color: inherit;
+  font-size: 17px;
+  line-height: 20px;
+  letter-spacing: 0;
+  font-weight: 700;
+}
+.deck-meta {
+  position: absolute;
+  top: 34px;
+  left: 11px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.deck-number {
+  min-width: 16px;
+  color: var(--deck-number-ink, var(--deck-secondary));
+  font: 700 10px / 14px ANOVATORChrome, MiSans, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.deck-card.is-current .deck-number { color: var(--deck-number-ink, var(--deck-ink)); }
+.device .deck-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--deck-secondary);
+  font-size: 10px;
+  line-height: 14px;
+}
+.deck-status::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.deck-card.is-current .deck-status::before { background: currentColor; }
+.deck-fields {
+  position: absolute;
+  top: 53px;
+  left: 11px;
+  right: 11px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  padding-top: 5px;
+  color: var(--deck-secondary);
+  font-size: 11px;
+  line-height: 14px;
+}
+.deck-fields strong {
+  display: block;
+  margin-top: 2px;
+  color: var(--deck-ink);
+  font-size: 20px;
+  line-height: 23px;
+  font-variant-numeric: tabular-nums;
+}
+.device .deck-fields small {
+  margin-left: 4px;
+  color: inherit;
+  font-size: 9px;
+  line-height: 12px;
+  font-weight: 400;
+}
+.deck-action {
+  position: absolute;
+  top: 34px;
+  right: 11px;
+  color: inherit;
+  font-size: 10px;
+  line-height: 14px;
+  font-weight: 700;
+}
+.deck-card:not(.is-current) .deck-action { visibility: hidden; }
+.device :is(.deck-open, .deck-turn),
+.device :is(.deck-open, .deck-turn):active {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+}
+.device .deck-open:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+/* Smoke glass, with project colour carried by the number. */
+.home-deck-glass .deck-camera {
+  opacity: .40;
+  filter: none;
+}
+.home-deck-glass .deck-card {
+  --deck-ink: #f2f0ed;
+  --deck-secondary: #bdbfc6;
+  --deck-icon-tone: brightness(0) invert(1);
+  --glass-accent: #e7eaf1;
+  --deck-number-ink: var(--glass-accent);
+  background: #222329;
+  box-shadow: 0 14px 25px #0007, 0 2px 5px #0009, inset 0 1px 0 #ffffff24;
+}
+.home-deck-glass [data-deck-card="body"] { --glass-accent: #f3c675; }
+.home-deck-glass [data-deck-card="bp"] { --glass-accent: #ef0a6a; }
+.home-deck-glass [data-deck-card="oxygen"] { --glass-accent: #32e0dd; }
+.home-deck-glass [data-deck-card="posture"] { --glass-accent: #b39bff; }
+.home-deck-glass [data-deck-card="shoulder"] { --glass-accent: #ff934b; }
+.home-deck-glass [data-deck-card="lung"] { --glass-accent: #61df8a; }
+.home-deck-glass [data-deck-card="grip"] { --glass-accent: #cce34f; }
+.home-deck-glass [data-deck-card="vision"] { --glass-accent: #6c81ff; }
+.home-deck-glass [data-deck-card="color"] { --glass-accent: #ff6476; }
+.home-deck-glass [data-deck-card="astigmatism"] { --glass-accent: #45bdff; }
+@supports (backdrop-filter: blur(1px)) {
+  .home-deck-glass .deck-card {
+    background: linear-gradient(145deg, #bebfc42e, #bebfc424 62%, #bebfc416);
+    backdrop-filter: blur(8px) saturate(.82) brightness(.82);
+  }
+}
+.home-deck-glass .deck-face {
+  border-color: #a1a0af38;
+  border-top-color: #c4c5d259;
+  border-left-color: #b1b1be45;
+}
+.home-deck-glass .deck-icon { opacity: .87; }
+
+/* Shared solid card faces and project colours for the flat treatments. */
+.home-deck-flat-color .deck-card {
+  --deck-ink: #f3f2f2;
+  --deck-secondary: #c7c9cf;
+  --project-color: #e9eaf0;
+  background: #191b20;
+  box-shadow: none;
+}
+.home-deck-flat-color .deck-card:nth-child(even) { background: #21242a; }
+.home-deck-flat-color .deck-card.is-current { background: #2a2d34; }
+.home-deck-flat-color [data-deck-card="body"] { --project-color: #ffcb45; }
+.home-deck-flat-color [data-deck-card="bp"] { --project-color: #ef0a6a; }
+.home-deck-flat-color [data-deck-card="oxygen"] { --project-color: #12e6d0; }
+.home-deck-flat-color [data-deck-card="posture"] { --project-color: #a376ff; }
+.home-deck-flat-color [data-deck-card="shoulder"] { --project-color: #ff792e; }
+.home-deck-flat-color [data-deck-card="lung"] { --project-color: #52e68a; }
+.home-deck-flat-color [data-deck-card="grip"] { --project-color: #d9ed33; }
+.home-deck-flat-color [data-deck-card="vision"] { --project-color: #7a88ff; }
+.home-deck-flat-color [data-deck-card="color"] { --project-color: #ff5d54; }
+.home-deck-flat-color [data-deck-card="astigmatism"] { --project-color: #36bfff; }
+.home-deck-flat-color .deck-face { border: 0; }
+.home-deck-color-block .deck-face::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 38px;
+  height: 32px;
+  background: var(--project-color);
+  pointer-events: none;
+}
+.home-deck-color-block .deck-icon {
+  top: 4px;
+  right: 7px;
+  width: 24px;
+  height: 24px;
+  filter: brightness(0);
+}
+:is(.home-deck-flat-color, .home-deck-glass) .deck-fields { border-top-color: #ffffff26; }
+
+.home-deck-color-line .deck-card { --deck-number-ink: var(--project-color); width: 256px; }
+.home-deck-color-line.home-deck-compact .deck-card { width: 214px; }
+.device.home-deck-color-line .deck-face h2 {
+  right: 43px;
+  width: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: ANOVATORChrome, MiSans, "Microsoft YaHei", system-ui, sans-serif;
+}
+.device.home-deck-color-line.home-deck-compact .deck-face h2 { font-size: 15px; }
+.home-deck-color-line .deck-icon {
+  background: var(--project-color);
+  mask: var(--deck-icon-mask) center / contain no-repeat;
+  filter: none;
+  pointer-events: none;
+}
+
+.device.home-deck-matte,
+.home-deck-screen.home-deck-matte .deck-backdrop { background: #0d0d0d; }
+.home-deck-matte .deck-camera { opacity: .33; filter: none; }
+.home-deck-matte .deck-card {
+  --deck-ink: #f3f2ef;
+  --deck-secondary: #c8c6c3;
+  border-radius: 5px;
+  box-shadow: 0 3px 6px #0008;
+}
+.home-deck-matte .deck-card,
+.home-deck-matte .deck-card:nth-child(even) { background: #191919; }
+.home-deck-matte .deck-card.is-current { background: #292725; }
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-stack.is-mounted .deck-card { transition: none; }
+}

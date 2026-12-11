@@ -1,0 +1,146 @@
+/* P-1128 task footer, used by the standard device chrome and the oxygen instrument. */
+/* The native modal remains interactive above the actual static guide in its sibling frame. */
+html.static-body-exit,html.static-body-exit body{background:transparent !important}
+html.static-body-exit{color-scheme:dark}
+html.static-body-exit #app{visibility:hidden}
+/* The embedded sports page retains its original controls over the studio's live figure. */
+html.sport-stage:has(.motion-stage[data-motion-phase="ready"]) { color-scheme:dark; }
+html.sport-stage:has(.motion-stage[data-motion-phase="ready"]),
+html.sport-stage:has(.motion-stage[data-motion-phase="ready"]) :is(body,.device-viewport,.device,.device-main) {
+  background:transparent !important;
+}
+html.sport-stage .motion-stage[data-motion-phase="ready"] .motion-ready-art { visibility:hidden; }
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions {
+  --arc-unit: 1px;
+  --arc-depth: calc(52 * var(--arc-unit));
+  --arc-radius: calc(481 * var(--arc-unit));
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  grid-template: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  height: var(--arc-depth);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: url("/anovator-p-series-demo/8917/home/assets/nav-light.svg") center bottom / 100% 92.30769% no-repeat,
+              url("/anovator-p-series-demo/8917/home/assets/nav-arc.svg") center top / 100% 100% no-repeat;
+  clip-path: circle(var(--arc-radius) at 50% var(--arc-radius));
+}
+
+#screen.h10-oxygen .task-arc-actions { --arc-unit: var(--u); }
+
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions > button:not([hidden]) {
+  grid-area: auto;
+  place-self: stretch;
+  position: relative;
+  inset: auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  width: auto;
+  min-width: 0;
+  max-width: none;
+  height: var(--arc-depth);
+  min-height: var(--arc-depth) !important;
+  max-height: none;
+  margin: 0;
+  padding: 0 calc(16 * var(--arc-unit));
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: #bebfc4;
+  font: 400 calc(12 * var(--arc-unit)) / calc(16 * var(--arc-unit)) ANOVATORChrome, MiSans, Arial, sans-serif;
+  font-size: calc(12 * var(--arc-unit)) !important;
+  white-space: normal;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions > [hidden] { display: none; }
+
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions > button:not([hidden]) ~ button:not([hidden])::after {
+  content: "";
+  position: absolute;
+  inset: calc(8 * var(--arc-unit)) auto calc(8 * var(--arc-unit)) 0;
+  width: var(--arc-unit);
+  background: #bebfc440;
+  pointer-events: none;
+}
+
+/* With two task actions, put the labels on either side of the centre split. */
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions:has(> :nth-child(2 of button:not([hidden])):nth-last-child(1 of button:not([hidden]))) {
+  & > :nth-child(1 of button:not([hidden])) { justify-content: flex-end; text-align: right; }
+  & > :nth-child(2 of button:not([hidden])) {
+    justify-content: flex-start;
+    padding-left: calc(17 * var(--arc-unit));
+    text-align: left;
+  }
+}
+
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions > button:disabled { color: #77757b; }
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions > button:enabled:active { color: #f285af; }
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions > button:focus-visible {
+  outline: max(1px, var(--arc-unit)) solid #e4c6a4;
+  outline-offset: calc(-4 * var(--arc-unit));
+}
+
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions > button::before,
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions :is(.gn-utility, .gn-forward-disc, .action img, .next-disc) { display: none; }
+
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions :is(.gn-action-visual, .start-face, .gn-forward-copy, .action-next > span:first-child) {
+  flex: 0 1 auto;
+  display: block;
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  white-space: normal;
+}
+
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions :is(.gn-forward-copy strong, .action-next strong, .next-label, .gn-action-caption) {
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  white-space: normal;
+}
+
+:is(#app .device, #screen.h10-oxygen) .task-arc-actions [aria-label^="Next · "] strong { display: none; }
+#screen.h10-oxygen .task-arc-actions > .action-next[data-repair] .next-label[hidden] { display: none; }
+#screen.h10-oxygen #actions-result.task-arc-actions > .action-retest {
+  padding: 0 calc(16 * var(--arc-unit));
+}
+#screen.h10-oxygen #actions-result.task-arc-actions .action-retest img { display: none; }
+#screen.h10-oxygen .task-arc-actions .action-next:not([data-repair]) > span:first-child {
+  flex: 0 1 auto;
+  text-align: inherit;
+}
+
+/* Motion already demonstrates the hand position on the home screen. */
+#screen[data-motion-home][data-view="ready"] :is(.prep-visual,.instructions){display:none}
+#screen[data-motion-home][data-view="ready"] #prep-link{
+  inset:43% 0 auto;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  gap:calc(18 * var(--u));font-size:calc(18 * var(--u));
+}
+#screen[data-motion-home][data-view="ready"] #prep-link::before{
+  content:"";display:block;width:calc(66 * var(--u));height:calc(40 * var(--u));
+  background:#e9e7e1;mask:url("/anovator-p-series-demo/8917/home/assets/oxygen.svg") center / contain no-repeat;
+}
+#screen[data-motion-home][data-view="ready"] #prep-link svg{display:none}
+#screen[data-motion-home][data-stage="starting"] #prep-link{visibility:hidden}
+

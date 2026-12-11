@@ -1,0 +1,259 @@
+.grip-session {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  color: #eeedef;
+  background: #050505;
+  font-family: ContinuityMi, ProjectMiSans, Arial, sans-serif;
+}
+.mc-prepare[data-project="grip"] .grip-fit-setup {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 78px;
+  gap: 10px;
+  align-items: center;
+}
+.mc-prepare[data-project="grip"] .mc-focus { bottom: 64px; gap: 5px; }
+.grip-fit-copy .mc-title { margin: 4px 0; font-size: 20px; line-height: 25px; }
+.grip-fit-copy .grip-fit-instruction {
+  margin: 0;
+  max-width: 195px;
+  font-size: 14px;
+  line-height: 19px;
+  color: #f0ece6;
+}
+.grip-fit-setup .grip-fit-guide {
+  width: 78px;
+  height: 88px;
+  margin: 0;
+  pointer-events: none;
+}
+.grip-fit-photo {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, transparent, #000 24% 90%, transparent);
+}
+
+.grip-session .grip-optics {
+  position: absolute;
+  inset: 122px 0 auto;
+  display: block;
+  width: 360px;
+  height: 325px;
+  pointer-events: none;
+}
+
+.grip-cue {
+  position: absolute;
+  z-index: 1;
+  top: 284.5px;
+  left: 44px;
+  width: 272px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+  text-shadow: 0 1px 9px #090704;
+}
+
+.grip-cue > :is(p, h1) { margin: 0; }
+.grip-session [hidden] { display: none; }
+.grip-cue .grip-eyebrow {
+  margin-bottom: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  color: #d0c5b5;
+}
+.grip-cue .grip-title {
+  max-width: 100%;
+  color: #f4f0e9;
+  font-weight: 700;
+  font-size: 23px;
+  line-height: 29px;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.grip-session:is([data-phase="recognised"],[data-phase="unrecognised"],[data-phase="selected"]) .grip-title {
+  font-size: 21px;
+  line-height: 27px;
+}
+.grip-cue .grip-hint {
+  max-width: 256px;
+  margin-top: 6px;
+  color: #d7d0c8;
+  font-size: 14px;
+  line-height: 20px;
+  text-wrap: balance;
+}
+.grip-cue .grip-force {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 8px;
+  color: #fffaf1;
+  font-variant-numeric: tabular-nums;
+}
+.grip-force strong {
+  font-size: 51px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+.grip-force small { color: #d9cebd; font-size: 14px; }
+.grip-cue:has(.grip-force:not([hidden])) {
+  top: 298px;
+  height: 114px;
+  display: grid;
+  grid-template-rows: 27px 52px 21px;
+  gap: 7px;
+  justify-items: center;
+  align-items: center;
+}
+.grip-cue:has(.grip-force:not([hidden])) .grip-title { grid-row: 1; }
+.grip-cue:has(.grip-force:not([hidden])) .grip-force { grid-row: 2; margin: 0; }
+.grip-cue:has(.grip-force:not([hidden])) .grip-hint { grid-row: 3; margin: 0; }
+.grip-cue [hidden], .grip-cue :empty { display: none; }
+
+.grip-dock {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 24px;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  pointer-events: auto;
+}
+.grip-dock::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: #292c32;
+}
+.grip-dock button.grip-hand,
+#scene-result .grip-dock button.grip-hand {
+  position: relative;
+  height: 110px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: 12px;
+  background: #0c0e12;
+  box-shadow: inset 0 0 0 1px #30343d;
+  color: #bebfc4;
+  text-align: left;
+  opacity: 1;
+  font-family: ContinuityMi, ProjectMiSans, Arial, sans-serif;
+  touch-action: manipulation;
+}
+.grip-dock .grip-hand:focus-visible {
+  outline: 2px solid #eb8fb3;
+  outline-offset: 2px;
+}
+.grip-hand-image {
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  width: 61px;
+  height: 91px;
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, transparent, #000 38%);
+  filter: grayscale(1);
+  transition: filter 320ms ease;
+}
+.grip-hand:is([data-active="true"],[data-saved="true"]) .grip-hand-image { filter: none; }
+.grip-hand-name, .grip-hand-reading, .grip-hand-status {
+  position: absolute;
+  left: 70px;
+  right: 5px;
+  display: block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.grip-hand-name { top: 20px; font-size: 15px; line-height: 20px; font-weight: 700; }
+.grip-hand-status { top: 47px; font-size: 12px; line-height: 17px; }
+.grip-hand-reading { top: 45px; color: #f2eee9; font-size: 14px; line-height: 19px; font-weight: 600; }
+.grip-hand:has(.grip-hand-reading:not([hidden]):not(:empty)) .grip-hand-status { top: 68px; }
+.grip-hand-line {
+  position: absolute;
+  left: 70px;
+  bottom: 17px;
+  width: 56px;
+  height: 2px;
+  border-radius: 1px;
+  background: #ef0a6a;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+.grip-hand[data-active="true"] .grip-hand-line { opacity: 1; }
+.grip-hand:enabled:active { filter: brightness(1.2); }
+.grip-hand [hidden] { display: none; }
+
+#scene-result[data-project="grip"] .rs-data {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  animation: none;
+}
+.grip-result-copy {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 156px;
+  color: #f2eee9;
+}
+#scene-result .grip-result-title {
+  margin: 0;
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -.035em;
+}
+.grip-result-note { margin: 4px 0 0; color: #c8c2ba; font-size: 13px; line-height: 19px; }
+.grip-result-stats {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.grip-stat {
+  display: grid;
+  justify-items: start;
+  align-content: start;
+  color: #eeeae4;
+}
+.grip-stat-side { font-size: 12px; line-height: 17px; color: #c6c2bd; }
+.grip-stat-value {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 1px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 37px;
+  letter-spacing: -.04em;
+  font-variant-numeric: tabular-nums;
+}
+.grip-stat-value small {
+  color: #cbc1b3;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.grip-stat-rating { color: #d6c4aa; font-size: 12px; line-height: 18px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grip-hand-image, .grip-hand-line { transition: none; }
+}

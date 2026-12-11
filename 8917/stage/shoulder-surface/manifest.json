@@ -1,0 +1,57 @@
+{
+  "frames": [
+    13,
+    17,
+    21,
+    25,
+    29,
+    33,
+    37,
+    41,
+    45,
+    49,
+    53,
+    57,
+    61,
+    65,
+    69,
+    73,
+    77,
+    81,
+    85,
+    89,
+    93,
+    97,
+    101,
+    105,
+    109
+  ],
+  "positionUnit": 0.0001,
+  "normalUnit": 3.051850947599719e-05,
+  "parts": [
+    {
+      "name": "Native Tops",
+      "vertices": 9246,
+      "count": 3455,
+      "indicesByteOffset": 0,
+      "positionsByteOffset": 6910,
+      "normalsByteOffset": 525160
+    },
+    {
+      "name": "Gold mannequin",
+      "vertices": 25608,
+      "count": 9267,
+      "indicesByteOffset": 1043410,
+      "positionsByteOffset": 1061944,
+      "normalsByteOffset": 2451994
+    },
+    {
+      "name": "Continuous crew-neck band",
+      "vertices": 2400,
+      "count": 1125,
+      "indicesByteOffset": 3842044,
+      "positionsByteOffset": 3844294,
+      "normalsByteOffset": 4013044
+    }
+  ]
+}

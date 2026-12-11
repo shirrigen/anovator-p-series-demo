@@ -1,0 +1,62 @@
+.eq-capture.bp-instrument {
+  background: #050507;
+  color: #f4f1f3;
+}
+.bp-instrument .bp-membrane {
+  position: absolute;
+  top: 100px;
+  left: 0;
+  width: 100%;
+  height: 360px;
+  pointer-events: none;
+}
+.bp-membrane[data-pressure-renderer="fallback-load"] {
+  background: url('/anovator-p-series-demo/8917/device/assets/blood-pressure/pressure-field-v1.png') center / contain no-repeat;
+}
+.bp-instrument .bp-focus {
+  position: absolute;
+  inset: 327px 24px auto 28px;
+}
+.bp-instrument .bp-wait, .bp-instrument .bp-readings, .bp-instrument dl,
+.bp-instrument dd, .bp-instrument .bp-status { margin: 0; }
+.bp-instrument .bp-wait, .bp-instrument .bp-single, .bp-instrument .bp-pair {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 230ms ease, visibility 0s linear 230ms;
+}
+.bp-instrument[data-readout="wait"] .bp-wait,
+.bp-instrument[data-readout="single"] .bp-single,
+.bp-instrument[data-readout="pair"] .bp-pair {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 260ms ease 90ms, visibility 0s;
+}
+.bp-instrument .bp-wait { font-size: 26px; line-height: 1.15; letter-spacing: -.035em; }
+.bp-instrument .bp-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.bp-instrument .bp-metric dt { color: #eee8ee; font-size: 16px; line-height: 22px; font-weight: 600; }
+.bp-instrument .bp-metric dd {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.bp-instrument .bp-metric strong { font:700 52px/1.08 ContinuityGood,ContinuityMi,sans-serif;letter-spacing:-.035em; }
+.bp-instrument .bp-pair strong { font-size:38px; }
+.bp-instrument .bp-metric small { font-size: 14px; color: #cac1ca; }
+.bp-instrument .bp-status {
+  position: absolute;
+  top: 98px;
+  color: #cdc6cf;
+  font-size: 14px;
+  line-height: 20px;
+  transition: top 230ms ease;
+}
+.bp-instrument[data-readout="wait"] .bp-status { top: 43px; }
+.bp-instrument[data-readout="pair"] .bp-status { top: 86px; }
+.bp-instrument[data-step="complete"] .bp-status { color: #f5f0ec; font-weight: 600; }
+@media(prefers-reduced-motion:reduce) {
+  .bp-instrument :is(.bp-wait,.bp-single,.bp-pair,.bp-status) { transition: none !important; }
+}

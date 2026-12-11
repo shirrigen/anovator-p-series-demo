@@ -1,0 +1,113 @@
+/* A section cut through the same circle as the 52 px action footer. */
+.vitals-horizon {
+  --rim: #56545c;
+  --metal-back: #8e8198;
+  --metal-mid: #b6a1b9;
+  --metal-lit: #ddc7d6;
+  --metal-tip: #fff0ef;
+  --face-edge: #211d25;
+  --face-middle: #111014;
+  --face-base: #09090b;
+  position: absolute;
+  display: block;
+  left: 0;
+  top: -4px;
+  width: 100%;
+  height: 132px;
+  pointer-events: none;
+}
+.vitals-horizon[data-kind="oxygen"] {
+  --rim: #545350;
+  --metal-back: #97866d;
+  --metal-mid: #bba581;
+  --metal-lit: #e1cda4;
+  --metal-tip: #fff2d7;
+  --face-edge: #24211c;
+  --face-middle: #131210;
+  --face-base: #0a0a09;
+}
+.vitals-track { stroke: var(--rim); }
+.vitals-metal-back { stop-color: var(--metal-back); }
+.vitals-metal-mid { stop-color: var(--metal-mid); }
+.vitals-metal-lit { stop-color: var(--metal-lit); }
+.vitals-metal-tip { stop-color: var(--metal-tip); }
+.vitals-face-edge { stop-color: var(--face-edge); }
+.vitals-face-middle { stop-color: var(--face-middle); }
+.vitals-face-base { stop-color: var(--face-base); }
+
+.mc-prepare:is([data-project="bp"],[data-project="oxygen"]) .mc-footer {
+  background: none; clip-path: none; overflow: hidden;
+}
+.mc-prepare:is([data-project="bp"],[data-project="oxygen"]) .mc-start {
+  position: relative; z-index: 1; clip-path: circle(481px at 50% 481px);
+}
+.mc-footer:has(> .vitals-horizon)::after, .vitals-progress::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  inset: auto 0 0;
+  height: 48px;
+  background: url('/anovator-p-series-demo/8917/home/assets/nav-light.svg') center bottom / 100% 48px no-repeat;
+  opacity: .57;
+}
+.mc-capture:is([data-project="bp"],[data-project="oxygen"]):not(.mc-leave) { animation: none; background: transparent; }
+.mc-capture:is([data-project="bp"],[data-project="oxygen"]) .eq-capture { background: transparent; }
+.mc-capture:is([data-project="bp"],[data-project="oxygen"]) .eq-capture::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; background: #050506;
+  animation: vital-field-in .38s ease-out both;
+}
+.mc-capture .eq-capture:is(.bp-instrument,.ox-instrument) > :is(.bp-membrane,.bp-focus,.ox-field,.ox-focus) {
+  animation: vital-field-in .44s ease-out both;
+}
+.vitals-progress {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  text-align: center;
+  color: #eee9ea;
+  font: 400 13px/18px ContinuityMi, MiSans, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.vitals-deck {
+  position: absolute;
+  inset: 512px 0 0;
+  animation: vital-lift .68s cubic-bezier(.23,.75,.19,1) both;
+}
+.vitals-percent {
+  position: absolute;
+  inset: 472px 0 auto;
+  font: 700 24px/36px ContinuityGood, ContinuityMi, MiSans, Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f4f1ed;
+}
+.vitals-progress-row {
+  position: absolute;
+  inset: 535px 0 auto;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  color: #bdb7bc;
+}
+.vitals-remaining { color:#e6e1dd;font:700 12px/18px ContinuityGood,ContinuityMi,sans-serif; }
+.vitals-progress-row, .vitals-percent { animation: vital-copy-in .42s .16s ease-out both; }
+.vitals-progress[data-state="waiting"] .vitals-progress-label { color: #e5dddd; }
+.eq-capture[data-vitals-docking] .vitals-deck {
+  animation: none;
+  transform: translateY(var(--vitals-dock-offset, 0px));
+}
+.eq-capture[data-vitals-docking] :is(.vitals-percent,.vitals-progress-row) {
+  animation: none;
+  opacity: var(--vitals-dock-ink, 1);
+  transform: translateY(var(--vitals-dock-offset, 0px));
+}
+.eq-capture[data-vitals-docking] .vitals-horizon > g { opacity: var(--vitals-dock-ink, 1); }
+@keyframes vital-lift { from { transform: translateY(76px); } to { transform: translateY(0); } }
+@keyframes vital-field-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes vital-copy-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .mc-capture .eq-capture:is(.bp-instrument,.ox-instrument)::before,
+  .mc-capture .eq-capture:is(.bp-instrument,.ox-instrument) > *,
+  .vitals-progress :is(.vitals-deck,.vitals-progress-row,.vitals-percent) { animation: none !important; }
+}

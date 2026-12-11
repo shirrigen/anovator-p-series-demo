@@ -1,0 +1,37 @@
+/* Result, capture and handoff share a single 360 × 640 control surface. */
+@font-face{font-family:ShoulderCardMi;src:url("/anovator-p-series-demo/8917/home/typefaces/misans-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:ShoulderCardMi;src:url("/anovator-p-series-demo/8917/home/typefaces/misans-bold.woff2") format("woff2");font-weight:700;font-display:swap}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card-dock{
+  position:absolute;inset:auto 24px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;height:90px;padding:0;margin:0;border:0;
+}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card{
+  box-sizing:border-box;position:relative;width:100%;height:100%;
+  display:grid;grid-template-columns:54px minmax(0,1fr);align-items:center;gap:7px;
+  padding:0 5px;overflow:hidden;text-align:left;appearance:none;
+  border:1px solid #333944;border-radius:12px;background:#0e1012;color:#f6f3eb;
+  font:400 12px/1.35 ShoulderCardMi,Arial,sans-serif;font-variant-numeric:tabular-nums;
+}
+.shoulder-card > .shoulder-card-photo{display:none}
+.shoulder-card-dock[hidden],.shoulder-card [hidden]{display:none!important}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card-photo{
+  display:block;width:54px;height:54px;object-fit:contain;
+}
+.device[data-scene-guide] .shoulder-card canvas{display:none}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card-copy{
+  display:grid;grid-template-rows:21px 32px;align-content:center;
+}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card strong{
+  grid-row:1;display:block;font-size:15px;line-height:21px;font-weight:700;
+}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card-detail{
+  grid-area:2/1;display:block;min-width:0;
+}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card :is(small,em){
+  display:block;font-size:12px;line-height:16px;font-style:normal;font-weight:400;white-space:nowrap;color:#e0deda;
+}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card em{color:#b9b8b5}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card[disabled]{cursor:default}
+:is(#scene-result,.device[data-scene-guide],.shoulder-transit) .shoulder-card[data-strong="true"]{border-color:#9c7181}
+.device[data-scene-guide] .shoulder-card::after{content:none}
+:is(#scene-result,.device[data-scene-guide]) .shoulder-card:focus-visible{outline:2px solid #f2c88a;outline-offset:1px}

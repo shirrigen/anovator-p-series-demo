@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en" class="web-preview">
+<head>
+<link rel="icon" href="data:,">
+<script>
+  const previewUrl = new URL(location.href);
+  if (!previewUrl.searchParams.has('variant') || !previewUrl.searchParams.has('results')) {
+    previewUrl.searchParams.set('variant', 'motion');
+    previewUrl.searchParams.set('results', 'scene');
+    history.replaceState(history.state, '', previewUrl);
+  }
+</script>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#363a42"><title>ANOVATOR · Measurement studio</title>
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/typefaces.css"><link rel="stylesheet" href="/anovator-p-series-demo/8917/home/home.css">
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/flow.css"><link rel="stylesheet" href="/anovator-p-series-demo/8917/content/preview-background.css">
+  <link rel="stylesheet" data-project-status href="/anovator-p-series-demo/8917/content/results/project-header.css">
+  <script defer src="/anovator-p-series-demo/8917/session-fixtures.js"></script><script defer src="/anovator-p-series-demo/8917/content/projects.js"></script>
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/results/rating.css">
+  <script defer src="/anovator-p-series-demo/8917/content/results/rating-policy.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/results/rating.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/home/home.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/results/scene.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/results/shoulder-transition.js"></script>
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/measurement-finish.css">
+  <script defer src="/anovator-p-series-demo/8917/content/measurement-finish.js"></script>
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/measurement-continuity.css">
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/connection-status.css">
+  <script defer src="/anovator-p-series-demo/8917/content/connection-status.js"></script>
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/reaction-test.css">
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/specialty-continuity.css">
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/equipment-continuity.css">
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/vitals/progress.css">
+  <script defer src="/anovator-p-series-demo/8917/content/vitals/progress.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/vitals/review-cases.js"></script>
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/oxygen/measurement.css">
+  <script defer src="/anovator-p-series-demo/8917/content/oxygen/result-data.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/oxygen/measurement.js"></script>
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/pressure/measurement.css">
+  <script defer src="/anovator-p-series-demo/8917/content/pressure/measurement.js"></script>
+  <link rel="stylesheet" href="/anovator-p-series-demo/8917/content/grip/grip.css">
+  <script defer src="/anovator-p-series-demo/8917/content/grip/hand-source.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/grip/interaction.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/measurement-continuity.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/specialty-continuity.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/reaction-test.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/equipment-continuity.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/composition/scene.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/content/results/project-header.js"></script>
+  <script defer src="/anovator-p-series-demo/8917/flow.js"></script>
+</head>
+<body>
+<main id="device" data-phase="home" aria-label="P Series measurement">
+  <canvas id="subject" aria-label="Three-dimensional posture demonstration"></canvas>
+  <div id="prep-shade" aria-hidden="true"></div>
+  <div id="task-arc" aria-hidden="true"></div>
+  <div id="overview"></div>
+  <section id="prepare" inert aria-labelledby="project-name">
+    <header class="prep-head"><button id="back" class="plain" aria-label="Back to overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button><span id="project-name"></span></header>
+    <div class="instruction"><div class="kicker">Preparation</div><h1 id="cue"></h1></div>
+    <div class="prep-foot">
+      <div id="choices" role="group"></div>
+      <div class="guide"><div id="guide-nav"></div><p id="detail" aria-live="polite"></p></div>
+      <div id="prep-note"></div><div id="connection" hidden></div>
+    </div>
+    <footer class="prep-actions" aria-label="Measurement actions">
+      <button id="prep-secondary" type="button" hidden><span></span></button>
+      <button id="start" type="button"><span>Start</span></button>
+    </footer>
+  </section>
+  <iframe id="static-guide" title="Body composition guide" inert tabindex="-1"></iframe>
+  <iframe id="camera-flow" title="Camera-guided measurement preview" inert tabindex="-1"></iframe>
+  <iframe id="host" title="Measurement session" tabindex="-1" inert></iframe>
+  <div id="notice" role="status"></div>
+</main>
+<aside id="assist" hidden><span>评审辅助 · 屏旁操作</span><button type="button" id="assist-start">Start</button></aside>
+
+</body></html>
+

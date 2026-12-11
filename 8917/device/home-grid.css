@@ -1,0 +1,342 @@
+.grid-home-device {
+  position: relative;
+  background: #000;
+}
+
+.grid-home-layout {
+  --grid-home-ink: #f5f5f5;
+  --grid-home-muted: #bebfc4;
+  --grid-home-accent: #e72d81;
+  position: relative;
+  width: 360px;
+  height: 640px;
+  overflow: hidden;
+  transform: scale(1.5);
+  transform-origin: top left;
+  color: var(--grid-home-ink);
+  background: #000;
+  font-family: ANOVATORChrome, MiSans, sans-serif;
+}
+
+.device .grid-home-layout button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: inherit;
+}
+
+.device .grid-home-layout button:focus-visible {
+  outline: 1px solid var(--grid-home-accent);
+  outline-offset: -2px;
+}
+
+.grid-home-art, .grid-home-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.grid-home-art {
+  overflow: hidden;
+}
+
+.grid-home-fallback {
+  position: absolute;
+  inset: 0;
+  width: 360px;
+  height: 640px;
+  object-fit: cover;
+  opacity: .91;
+}
+
+.grid-home-art[data-project="body"] .grid-home-fallback {
+  left: 30px;
+  width: 444px;
+  height: 790px;
+  object-fit: contain;
+}
+
+.grid-home-art.hub-camera-ready .grid-home-fallback {
+  visibility: hidden;
+}
+
+.grid-home-art .hub-camera-slot {
+  top: 46px;
+}
+
+.grid-home-art .hub-camera-slot canvas {
+  object-fit: cover;
+}
+
+.grid-home-light {
+  background:
+    linear-gradient(180deg, #000 10%, transparent 42%, #000 100%),
+    linear-gradient(90deg, transparent 38%, #63798a0f 55%, #8196aa26 79%, #485e7210);
+}
+
+.grid-home-services {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 48px;
+  padding: 0 10px;
+  display: grid;
+  grid-template-columns: 40px 1fr 40px;
+  align-items: center;
+  justify-items: center;
+  background: radial-gradient(ellipse 270px 72px at center top, #9798c44d, #4c4c6226 50%, transparent);
+}
+
+.grid-home-services button,
+.grid-home-wifi {
+  position: relative;
+  display: grid;
+  width: 40px;
+  height: 44px;
+  place-items: center;
+}
+
+.grid-home-wifi.is-offline img { opacity: .5; }
+.grid-home-wifi small {
+  position: absolute;
+  bottom: 0;
+  color: var(--grid-home-muted);
+  font-size: 8px;
+  line-height: 10px;
+}
+
+.grid-home-overview-nav {
+  position: absolute;
+  top: 54px;
+  right: 18px;
+  left: 18px;
+  height: 44px;
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: stretch;
+}
+
+.grid-home-arrow {
+  display: grid;
+  place-items: center;
+}
+
+.grid-home-tabs {
+  display: grid;
+  grid-template-columns: 76px 65px 62px;
+  column-gap: 10px;
+  margin-left: 11px;
+}
+
+.device .grid-home-layout .grid-home-tab {
+  position: relative;
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 17px;
+  color: #b8c0c7;
+}
+
+.device .grid-home-layout .grid-home-tab[aria-pressed="true"] {
+  color: #f1f4f7;
+  font-weight: 700;
+}
+
+.grid-home-tab[aria-pressed="true"]::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 6px;
+  width: 20px;
+  height: 2px;
+  background: var(--grid-home-accent);
+}
+
+.grid-home-summary {
+  position: absolute;
+  top: 108px;
+  left: 24px;
+  width: 312px;
+  height: 192px;
+}
+
+.device .grid-home-summary h1 {
+  height: 34px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--grid-home-ink);
+  font-size: 25px;
+  line-height: 34px;
+  letter-spacing: -.5px;
+}
+
+.grid-home-fields {
+  position: relative;
+  display: grid;
+  grid-template-columns: 126px 1fr;
+  margin: 16px 0 0;
+}
+
+.grid-home-two-fields::after {
+  content: '';
+  position: absolute;
+  left: 108px;
+  top: 9px;
+  width: 1px;
+  height: 82px;
+  background: #bebfc44a;
+}
+
+.grid-home-field dt {
+  padding-right: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--grid-home-muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.grid-home-field dd {
+  margin: 6px 0 0;
+}
+
+.grid-home-field strong,
+.grid-home-field small {
+  display: block;
+  white-space: nowrap;
+}
+
+.grid-home-field strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-family: 'Good Times', ANOVATORChrome, MiSans, sans-serif;
+  font-size: 32px;
+  line-height: 48px;
+}
+
+.grid-home-field small {
+  color: var(--grid-home-muted);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.device .grid-home-layout .grid-home-result {
+  position: absolute;
+  top: 148px;
+  left: 0;
+  width: 102px;
+  height: 40px;
+  min-height: 40px;
+  display: grid;
+  grid-template-columns: 80px 16px;
+  align-items: center;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+}
+
+.device .grid-home-layout .grid-home-prepare {
+  grid-template-columns: 54px 16px;
+}
+
+.grid-home-projects {
+  position: absolute;
+  inset: auto 12px 80px;
+  padding-block: 8px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #151515;
+}
+
+.grid-home-row {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  height: 80px;
+}
+
+.grid-home-row + .grid-home-row::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #fff3, transparent);
+  pointer-events: none;
+}
+
+.device .grid-home-layout .grid-home-project {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  width: 25%;
+  min-width: 0;
+  height: 80px;
+  padding: 0 3px;
+  color: var(--grid-home-muted);
+}
+
+.device .grid-home-layout :is(.grid-home-project, .grid-home-arrow, .grid-home-tab):active {
+  background: #ffffff12;
+}
+
+.grid-home-icon {
+  position: relative;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+}
+
+.grid-home-glyph { transform: scaleY(-1); }
+.grid-home-project[data-home-grid-project="agility"] .grid-home-glyph { transform: none; }
+.grid-home-glyph-muted { opacity: .5; }
+
+.grid-home-flag {
+  position: absolute;
+  top: 21px;
+  left: 39px;
+}
+
+.grid-home-project-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.grid-home-footer {
+  position: absolute;
+  inset: auto 0 0;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(ellipse 270px 72px at center bottom, #9798c44d, #4c4c6226 50%, transparent);
+}
+
+.grid-home-exit-arc {
+  position: absolute;
+  left: -364px;
+  top: 0;
+  pointer-events: none;
+}
+
+.device .grid-home-layout .grid-home-footer button {
+  position: relative;
+  width: 96px;
+  height: 52px;
+  color: var(--grid-home-muted);
+  font-size: 12px;
+  line-height: 16px;
+}

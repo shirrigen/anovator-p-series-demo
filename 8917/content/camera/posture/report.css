@@ -1,0 +1,72 @@
+/* Coordinates in the two camera results use the original 360 × 640 screen. */
+#app .device .pose-screen.pose-result {position:relative;height:540px;min-height:0;background:#000;overflow:hidden;color:#f5f6f5;text-align:left;}
+.pose-result-canvas {position:absolute;left:0;top:-48px;width:360px;height:640px;overflow:hidden;font:400 12px/16px ANOVATORChrome,MiSans,Arial,sans-serif;}
+.pose-result-canvas img {position:absolute;display:block;max-width:none;pointer-events:none;}
+.pose-result-field-art {width:360px;height:610px;inset:0 auto auto 0;}
+.pose-result-guides {position:absolute;pointer-events:none;}
+.pose-result-guides [data-tone=mild]{color:#f4cd89;}
+.pose-result-guides [data-tone=high]{color:#ee8c75;}
+.pose-result-guides [data-tone=neutral]{color:#d4c8b7;}
+.pose-result-specimen {left:66px;top:163px;width:229px;height:343px;object-fit:contain;}
+.pose-result[data-view=side] .pose-result-specimen {left:65px;top:164px;width:234px;height:350px;}
+.pose-result-mask {position:absolute;left:165px;top:184px;width:30px;height:31px;border-radius:46%;backdrop-filter:blur(7px);background:#48464070;}
+.pose-result[data-view=side] .pose-result-mask {left:171px;width:31px;}
+.pose-result-ruler {position:absolute;left:83px;top:129px;width:39px;height:378px;opacity:.42;color:#a7baaf;font:400 9px/12px ANOVATORChrome,Arial,sans-serif;}
+.pose-result-ruler span{position:absolute;left:4px;top:0;}
+.pose-result-ruler b {position:absolute;left:0;width:22px;text-align:right;font-weight:400;}
+.pose-result-ruler b:after {content:"";position:absolute;left:29px;top:6px;width:6px;height:1px;background:#adc6b7;}
+#app .device .pose-result-canvas h1 {position:absolute;left:20px;top:48px;width:320px;margin:0;color:#f5f6f5;font:700 20px/28px ANOVATORChrome,MiSans,Arial,sans-serif;text-align:center;}
+#app .device .pose-result .pose-privacy {position:absolute;right:10px;top:0;width:44px;height:38px;min-height:0;padding:3px 10px 11px;border:0;box-shadow:none;background:transparent;}
+#app .device .pose-result .pose-privacy img {position:static;display:block;width:24px;height:24px;margin:0;}
+.pose-result-canvas .risk {left:13px;width:107px;}
+.pose-result-canvas .dimension {left:235px;width:112px;}
+#app .device .pose-result-canvas h2 {position:absolute;top:109px;margin:0;color:#dfebe2;font:700 12px/17px ANOVATORChrome,MiSans,Arial,sans-serif;letter-spacing:0;}
+.pose-result-canvas dl,.pose-result-field dt,.pose-result-field dd {margin:0;padding:0;}
+.pose-result-field {position:absolute;top:var(--y);}
+.pose-result-field dt {color:#cad6cd;font:400 10.5px/14px ANOVATORChrome,MiSans,Arial,sans-serif;}
+.pose-result-field dd {position:absolute;top:var(--offset);left:0;color:#f5f6f5;display:flex;align-items:baseline;gap:3px;white-space:nowrap;}
+.pose-result-field dd strong {font:700 16px/20px ContinuityGood,MiSans,Arial,sans-serif;}
+.pose-result-field dd small {font:500 12px/16px ANOVATORChrome,MiSans,Arial,sans-serif;}
+.pose-result[data-view=side] .dimension dd small {color:#a7b1ab;}
+.pose-result-field.risk dd strong {font:600 16px/20px Inter,ANOVATORChrome,Arial,sans-serif;}
+.pose-result-field.risk dd span.pose-indicator-grade {position:absolute;left:0;top:20px;font:600 11px/14px ANOVATORChrome,Arial,sans-serif;}
+.pose-result-field [data-tone=low]{color:#a7b1b6;}
+.pose-result-field [data-tone=mild]{color:#f4cd89;}
+.pose-result-field [data-tone=high]{color:#ee8c75;}
+.pose-result-field [data-tone=neutral]{color:#d4c8b7;}
+.pose-result-unavailable {position:absolute;top:268px;width:100%;text-align:center;color:#bec7c4;}
+/* The native article and footer are rasterised as separate scaled surfaces. */
+#app .device.pose-report-device {background-color:#000;}
+#app .device.pose-report-device .gn-header .gn-logo {width:auto;max-width:220px;white-space:nowrap;color:#f5f5f5;font:400 12px/16px ANOVATORChrome,MiSans,Arial,sans-serif;}
+#app .device.pose-report-device .pose-result-next {color:#f5f5f5;}
+#app .device.pose-report-device .pose-result-next svg {width:16px;height:16px;}
+@font-face {font-family:ContinuityMi;src:url("/anovator-p-series-demo/8917/home/typefaces/misans-regular.woff2") format("woff2");font-weight:400;font-display:swap;}
+@font-face {font-family:ContinuityMi;src:url("/anovator-p-series-demo/8917/home/typefaces/misans-bold.woff2") format("woff2");font-weight:700;font-display:swap;}
+#app .device.pose-report-device>.device-bottom {overflow:visible;position:relative;display:block;min-height:78px;height:78px;max-height:78px;background:#000;border:0;z-index:3;}
+.pose-result-bottom {
+  position:absolute;left:0;top:0;width:360px;height:52px;
+  transform:scale(1.5);transform-origin:top left;
+  font:400 12px/1.35 ContinuityMi,"MiSans Index",Arial,sans-serif;
+}
+.pose-result-bottom::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  clip-path:circle(481px at 180px 481px);
+  background:url("/anovator-p-series-demo/8917/home/assets/nav-light.svg") center bottom/360px 48px no-repeat,
+             url("/anovator-p-series-demo/8917/home/assets/nav-arc.svg") center top/360px 52px no-repeat;
+}
+.pose-result-tabs {position:absolute;inset:0;display:flex;}
+.pose-result-tabs::after {content:"";position:absolute;top:22px;bottom:8px;left:50%;width:1px;background:#bebfc440;pointer-events:none;}
+#app .device .pose-result-tabs button {
+  position:relative;flex:1;display:grid;place-items:center;height:52px;min-height:0;margin:0;padding:0;
+  background:none;border:0;border-radius:0;box-shadow:none;color:#bebfc4;font:inherit;touch-action:manipulation;
+}
+#app .device .pose-result-tabs button[aria-pressed=true] {color:#eeeef2;font-weight:700;}
+#app .device button.pose-result-retake {
+  position:absolute;z-index:1;top:-15px;left:130px;width:100px;height:32px;min-height:0;margin:0;padding:0;
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  border:1px solid rgb(190 191 196 / 25%);border-radius:16px;
+  background:linear-gradient(180deg,#282622,#181715);box-shadow:none;color:#eeeef2;font:inherit;touch-action:manipulation;
+}
+.pose-result-retake img {width:16px;height:16px;}
+#app .device .pose-result-bottom button:enabled:active {color:#f285af;}
+#app .device .pose-result-bottom button:focus-visible {outline:1px solid #e4c6a4;outline-offset:-3px;}

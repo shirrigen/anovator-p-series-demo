@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shoulder mobility · recognition preview</title>
+<link rel="stylesheet" href="live.css"><link rel="stylesheet" href="shoulder.css"><link rel="stylesheet" href="/anovator-p-series-demo/8917/content/results/shoulder-cards.css"><link rel="stylesheet" data-project-status href="/anovator-p-series-demo/8917/content/results/project-header.css"><script defer src="live-art.js"></script><script type="module" src="shoulder.js"></script></head>
+<body><main class="device" aria-label="Shoulder mobility">
+ <header class="device-nav"><button id="example" type="button" aria-haspopup="dialog" hidden>Demo</button><span>Shoulder mobility</span><button id="stop" class="stop" type="button">Stop</button></header>
+ <section id="task">
+  <div class="room-feed" id="room-feed" aria-hidden="true"><img id="figure" src="assets/room.png" alt=""></div>
+  <div class="heading"><h1 id="movement"></h1><p id="title"></p></div>
+  <div class="capture-stage"><canvas id="view" width="640" height="644" aria-label="Shoulder movement with live joint and floor guides"></canvas></div>
+  <p id="cue" class="prompt" aria-live="polite"></p>
+  <div class="angle-row"><div><div class="angle-meta"><span class="angle-caption" id="reading-label"></span><span class="signal" id="signal"><i></i><span id="tracking"></span></span></div><div class="angle" id="angle"></div></div>
+  <figure class="motion-guide" id="motion-guide" hidden><canvas id="guide-canvas" width="240" height="216" aria-label="Gold mannequin movement demonstration"></canvas><figcaption id="guide-caption"></figcaption></figure></div>
+  <button id="results-link" hidden>View results</button>
+  <div id="progress" class="rail shoulder-card-dock" aria-label="Shoulder selection and progress">
+   <div id="left-slot"><button class="shoulder shoulder-card" type="button" data-shoulder="Left"><canvas width="124" height="120" aria-hidden="true"></canvas><img class="shoulder-card-photo" src="/anovator-p-series-demo/8917/content/results/shoulder-left.png" alt=""><span class="shoulder-card-copy"><strong>Left</strong><span class="shoulder-card-detail"><small></small><em></em></span></span></button></div>
+   <div id="right-slot"><button class="shoulder shoulder-card" type="button" data-shoulder="Right"><canvas width="124" height="120" aria-hidden="true"></canvas><img class="shoulder-card-photo" src="/anovator-p-series-demo/8917/content/results/shoulder-right.png" alt=""><span class="shoulder-card-copy"><strong>Right</strong><span class="shoulder-card-detail"><small></small><em></em></span></span></button></div>
+  </div>
+ </section>
+ <section id="result" hidden><h2>Shoulder results</h2><p id="count"></p>
+  <div class="columns"><strong>Left</strong><strong>Right</strong></div>
+  <div id="table"></div>
+  <footer><button id="complete-side"></button><button id="next">Next</button></footer>
+ </section>
+ <dialog id="panel" aria-labelledby="panel-title"><form method="dialog"><h2 id="panel-title">Camera example</h2><p>Review with sample camera events. Measurements stay in this preview.</p>
+  <button id="play" type="button"></button><button id="mode" type="button"></button><button id="retry-event" type="button">Show unclear side</button><button id="lost-event" type="button">Show tracking loss</button>
+  <button id="restart" type="button">Restart example</button><button id="home" type="button">Return to overview</button><button id="close">Close</button></form></dialog>
+</main></body></html>
