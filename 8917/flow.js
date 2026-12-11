@@ -748,7 +748,7 @@
     cameraProject=p.id;cameraDialog=false;
     camera.title=p.label+' · camera guidance';
     if(!same){
-      const address=new URL('/anovator-p-series-demo/8917/content/camera/'+p.id+'/anovator-p-series-demo/8917/index.html',location.href);
+      const address=new URL('/anovator-p-series-demo/8917/content/camera/'+p.id+'/index.html',location.href);
       if(p.id==='posture'){address.searchParams.set('embed','arc');address.searchParams.set('confirmation','inner-wave');}
       if(p.id==='posture' && postureRun){
         address.searchParams.set('run',postureRun.id);
